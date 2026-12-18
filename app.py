@@ -1,39 +1,40 @@
-if svd_image is not None:
-            results.append(("Wavelet + SVD", svd_image))
+import streamlit as st
+import numpy as np
+import pywt
+from scipy.sparse.linalg import svds
+from PIL import Image
+from supabase import create_client
 
-        st.subheader("Quality measurements")
-        metric_columns = st.columns(len(results))
+st.set_page_config(
+    page_title="Cloud Image Processing Service",
+    page_icon="🖼️",
+    layout="wide"
+)
 
-        for column, (name, result_image) in zip(metric_columns, results):
-            mse_value = calculate_mse(original, result_image)
-            psnr_value = calculate_psnr(mse_value)
+# -------------------------------------------------
+# Supabase connection
+# -------------------------------------------------
 
-            with column:
-                st.markdown(f"**{name}**")
-                st.metric("MSE", f"{mse_value:.6f}")
+@st.cache_resource
+def get_supabase_client():
+    return create_client(
+        st.secrets["SUPABASE_URL"],
+        st.secrets["SUPABASE_ANON_KEY"]
+    )
 
-                if np.isinf(psnr_value):
-                    st.metric("PSNR", "Infinite")
-                else:
-                    st.metric("PSNR", f"{psnr_value:.2f} dB")
+supabase = get_supabase_client()
 
-        # Processing parameters
-        st.subheader("Processing parameters")
-        st.write("Wavelet: Haar (db1)")
-        st.write("Wavelet decomposition level: 1")
-        st.write(f"Estimated noise sigma: {estimated_sigma:.6f}")
-        st.write(f"Wavelet threshold: {threshold:.6f}")
-        if rank is not None:
-            st.write(f"SVD rank k: {rank}")
-        st.write(f"Image dimensions: {original.shape}")
 
-        st.caption(
-            "SVD is applied to the Wavelet-denoised image. "
-            "The selected rank k controls how many singular "
-            "components are retained."
-        )
+# -------------------------------------------------
+# Authentication helpers
+# -------------------------------------------------
 
-    except Exception as exc:
-        st.error(f"The image could not be processed: {exc}")
-else:
-    st.info("Upload an image to begin.")
+def clear_auth_messages():
+    for key in ("auth_error", "auth_success", "auth_info"):
+        st.session_state.pop(key, None)
+
+
+def show_auth_messages():
+    if st.session_state.get("auth_error"):
+        st.error(st.session_state["auth_error"])
+    if st.session_state.get("auth_success"):
