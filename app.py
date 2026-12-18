@@ -37,4 +37,9 @@ def clear_auth_messages():
 def show_auth_messages():
     if st.session_state.get("auth_error"):
         st.error(st.session_state["auth_error"])
+
     if st.session_state.get("auth_success"):
+        st.success(st.session_state["auth_success"])
+
+    if st.session_state.get("auth_info"):
+        st.info(st.session_state["auth_info"])
