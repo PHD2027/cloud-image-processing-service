@@ -208,7 +208,107 @@ def forgot_password_page():
     if st.button("Back to Login"):
         st.session_state.auth_page = "Login"
         st.rerun()
+#----------------
 
+# --------------------------------------------------
+# 7.1. Password update after recovery
+# --------------------------------------------------
+
+def update_password_page():
+
+    st.subheader("Create a New Password")
+
+    with st.form("update_password_form"):
+
+        new_password = st.text_input(
+            "New Password",
+            type="password"
+        )
+
+        confirm_password = st.text_input(
+            "Confirm New Password",
+            type="password"
+        )
+
+        submitted = st.form_submit_button(
+            "Update Password",
+            use_container_width=True
+        )
+
+        if submitted:
+
+            if len(new_password) < 8:
+                st.error("Password must contain at least 8 characters.")
+
+            elif new_password != confirm_password:
+                st.error("Passwords do not match.")
+
+            else:
+
+                try:
+                    response = supabase.auth.update_user({
+                        "password": new_password
+                    })
+
+                    st.session_state.user = response.user
+                    st.session_state.auth_page = "Login"
+                    st.success("Password updated successfully.")
+
+                except Exception:
+                    st.error(
+                        "Unable to update password. "
+                        "Please request a new reset link."
+                    )
+
+
+# --------------------------------------------------
+# 7.2. Email confirmation and password recovery callback
+# --------------------------------------------------
+
+def handle_auth_callback():
+
+    token_hash = st.query_params.get("token_hash")
+    auth_type = st.query_params.get("type")
+
+    if not token_hash or not auth_type:
+        return
+
+    if auth_type not in ("email", "recovery"):
+        return
+
+    try:
+
+        response = supabase.auth.verify_otp({
+            "token_hash": token_hash,
+            "type": auth_type
+        })
+
+        if auth_type == "email":
+
+            st.session_state.user = response.user
+            st.session_state.auth_message = (
+                "success",
+                "Email confirmed successfully. You can now access your account."
+            )
+            st.session_state.auth_page = "Login"
+
+        elif auth_type == "recovery":
+
+            st.session_state.user = response.user
+            st.session_state.auth_page = "Update Password"
+
+        st.query_params.clear()
+
+    except Exception:
+
+        st.session_state.auth_message = (
+            "error",
+            "The confirmation or recovery link is invalid or has expired."
+        )
+
+        st.query_params.clear()
+
+#----------------
 
 # --------------------------------------------------
 # 8. Protected application
@@ -236,15 +336,22 @@ def main_application():
             st.rerun()
 
 
+
 # --------------------------------------------------
 # 9. Main application controller
 # --------------------------------------------------
+
+handle_auth_callback()
 
 st.title("Cloud Image Processing Platform")
 
 if st.session_state.user is not None:
 
-    main_application()
+    if st.session_state.auth_page == "Update Password":
+        update_password_page()
+
+    else:
+        main_application()
 
 else:
 
@@ -258,3 +365,6 @@ else:
 
     elif st.session_state.auth_page == "Forgot Password":
         forgot_password_page()
+
+    elif st.session_state.auth_page == "Update Password":
+        update_password_page()
