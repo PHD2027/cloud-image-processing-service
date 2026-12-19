@@ -423,8 +423,11 @@ def main_application():
 
 handle_auth_callback()
 
-st.title("Cloud Image Processing Platform")
+st.title("Cloud Image Processing as a Service")
 
+st.caption(
+    "A Cloud-Based Platform for Experimental Digital Image Processing"
+)
 if st.session_state.user is not None:
 
     if st.session_state.auth_page == "Update Password":
