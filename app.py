@@ -414,7 +414,15 @@ def main_application():
         )
 
     st.divider()
+    #----------------
+    if st.session_state.current_page == "Image Upload":
 
+    image_upload_page()
+
+    if st.button("Back to Dashboard"):
+        st.session_state.current_page = "Dashboard"
+        st.rerun()
+    #---------------
     # Logout
     if st.button("Logout"):
 
