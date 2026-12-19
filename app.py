@@ -176,6 +176,7 @@ def register_page():
 # 7. Password recovery
 # --------------------------------------------------
 
+
 def forgot_password_page():
 
     st.subheader("Reset Your Password")
@@ -185,11 +186,13 @@ def forgot_password_page():
     if st.button("Send Password Reset Email"):
 
         if not email.strip():
+
             st.error("Please enter your email address.")
 
         else:
 
             try:
+
                 supabase.auth.reset_password_for_email(
                     email.strip(),
                     options={
@@ -202,12 +205,14 @@ def forgot_password_page():
                     "a password reset email will be sent."
                 )
 
-           except Exception as e:
-                    st.error("Password reset failed.")
-                    st.write("Error type:", type(e).__name__)
-                    st.write("Error details:", str(e))
+            except Exception as e:
+
+                st.error("Password reset failed.")
+                st.write("Error type:", type(e).__name__)
+                st.write("Error details:", str(e))
 
     if st.button("Back to Login"):
+
         st.session_state.auth_page = "Login"
         st.rerun()
 #----------------
