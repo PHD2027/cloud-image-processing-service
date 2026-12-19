@@ -461,7 +461,8 @@ def experiments_page():
         if "experiment_result" in st.session_state:
             st.image(
                 st.session_state.experiment_result,
-                caption="Processed Image",
+                #caption="Processed Image",
+                caption=f"Processed Image ({st.session_state.experiment_name})",
                 use_container_width=True
             )
         #-----------------------------------------
@@ -503,7 +504,7 @@ def experiments_page():
 
             st.session_state.experiment_result = result
 
-            st.session_state.experiment_name = "Gaussian Noise"
+            st.session_state.experiment_name = "Image affected by Gaussian Noise"
 
             st.session_state.experiment_sigma = sigma
 
@@ -536,7 +537,7 @@ def experiments_page():
 
                 st.session_state.experiment_result = result
 
-                st.session_state.experiment_name = "Mean Filter"
+                st.session_state.experiment_name = "Image processed using Mean Filter"
 
     # Display experiment result
     if "experiment_result" in st.session_state:
