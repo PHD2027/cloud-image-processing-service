@@ -563,6 +563,62 @@ def algorithm_library_page():
         st.write("Reduce image storage requirements.")
 
     st.divider()
+    #-----------------------
+    #إضافة واجهة تشغيل Mean Filter
+    #---------------------------
+    
+    st.subheader("Image Denoising")
+
+    st.markdown("### Mean Filter")
+
+    st.write(
+        "Apply Mean Filter to reduce image noise "
+        "using a local averaging operation."
+    )
+
+    if "uploaded_image" not in st.session_state:
+
+        st.warning(
+            "Please upload an image first from the Image Upload page."
+        )
+
+    else:
+
+        kernel_size = st.select_slider(
+            "Select Kernel Size",
+            options=[3, 5, 7, 9, 11],
+            value=3
+        )
+
+        if st.button("Apply Mean Filter"):
+
+            filtered_image = apply_mean_filter(
+                st.session_state.uploaded_image,
+                kernel_size
+            )
+
+            st.session_state.filtered_image = filtered_image
+
+            st.success("Mean Filter applied successfully.")
+
+        if "filtered_image" in st.session_state:
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                st.markdown("**Original Image**")
+                st.image(
+                    st.session_state.uploaded_image,
+                    use_container_width=True
+                )
+
+            with col2:
+                st.markdown("**Filtered Image**")
+                st.image(
+                    st.session_state.filtered_image,
+                    use_container_width=True
+                )
+
 
     if st.button("Back to Dashboard"):
         st.session_state.current_page = "Dashboard"
