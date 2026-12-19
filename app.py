@@ -623,14 +623,13 @@ def algorithm_library_page():
     #إضافة واجهة تشغيل Mean Filter
     #---------------------------
     
-    st.subheader("Image Denoising")
+    # --------------------------------------------------
+    # Gaussian Noise and Mean Filter Experiment
+    # --------------------------------------------------
 
-    st.markdown("### Mean Filter")
+    st.subheader("Image Denoising Experiment")
 
-    st.write(
-        "Apply Mean Filter to reduce image noise "
-        "using a local averaging operation."
-    )
+    st.markdown("### Step 1: Gaussian Noise Generation")
 
     if "uploaded_image" not in st.session_state:
 
@@ -640,26 +639,74 @@ def algorithm_library_page():
 
     else:
 
-        kernel_size = st.select_slider(
-            "Select Kernel Size",
-            options=[3, 5, 7, 9, 11],
-            value=3
+        st.write(
+            "Select the Gaussian noise level and generate "
+            "a noisy version of the original image."
         )
 
-        if st.button("Apply Mean Filter"):
+        noise_sigma = st.slider(
+            "Gaussian Noise Standard Deviation (Sigma)",
+            min_value=5,
+            max_value=75,
+            value=25,
+            step=5
+        )
 
-            filtered_image = apply_mean_filter(
+        if st.button("Generate Gaussian Noise"):
+
+            st.session_state.noisy_image = add_gaussian_noise(
                 st.session_state.uploaded_image,
-                kernel_size
+                mean=0.0,
+                sigma=float(noise_sigma)
             )
 
-            st.session_state.filtered_image = filtered_image
+            st.session_state.noise_sigma = noise_sigma
 
-            st.success("Mean Filter applied successfully.")
+            if "filtered_image" in st.session_state:
+                del st.session_state.filtered_image
 
-        if "filtered_image" in st.session_state:
+            st.success("Gaussian noise generated successfully.")
 
-            col1, col2 = st.columns(2)
+        st.divider()
+
+        # --------------------------------------------------
+        # Step 2: Mean Filter
+        # --------------------------------------------------
+
+        st.markdown("### Step 2: Apply Mean Filter")
+
+        if "noisy_image" in st.session_state:
+
+            kernel_size = st.select_slider(
+                "Select Mean Filter Kernel Size",
+                options=[3, 5, 7, 9, 11],
+                value=3
+            )
+
+            if st.button("Apply Mean Filter"):
+
+                st.session_state.filtered_image = apply_mean_filter(
+                    st.session_state.noisy_image,
+                    kernel_size
+                )
+
+                st.success("Mean Filter applied successfully.")
+
+        else:
+
+            st.info("Generate Gaussian noise before applying Mean Filter.")
+
+        st.divider()
+
+        # --------------------------------------------------
+        # Step 3: Display Three Images
+        # --------------------------------------------------
+
+        st.markdown("### Step 3: Experimental Results")
+
+        if "noisy_image" in st.session_state:
+
+            col1, col2, col3 = st.columns(3)
 
             with col1:
                 st.markdown("**Original Image**")
@@ -669,53 +716,89 @@ def algorithm_library_page():
                 )
 
             with col2:
-                st.markdown("**Filtered Image**")
+                st.markdown("**Noisy Image**")
                 st.image(
-                    st.session_state.filtered_image,
+                    st.session_state.noisy_image,
                     use_container_width=True
                 )
-                
-            #--------------------------
-            # Image Quality Evaluation
-            #--------------------------
+
+            with col3:
+
+                st.markdown("**Filtered Image**")
+
+                if "filtered_image" in st.session_state:
+
+                    st.image(
+                        st.session_state.filtered_image,
+                        use_container_width=True
+                    )
+
+                else:
+
+                    st.info("Apply Mean Filter to display the result.")
+
+        # --------------------------------------------------
+        # Step 4: Image Quality Evaluation
+        # --------------------------------------------------
+
+        if (
+            "noisy_image" in st.session_state
+            and "filtered_image" in st.session_state
+        ):
 
             st.divider()
 
             st.subheader("Image Quality Evaluation")
 
-            mse_value = calculate_mse(
-                st.session_state.uploaded_image,
-                st.session_state.filtered_image
-            )
+            original = st.session_state.uploaded_image
 
-            psnr_value = calculate_psnr(
-                st.session_state.uploaded_image,
-                st.session_state.filtered_image
-            )
+            noisy = st.session_state.noisy_image
+
+            filtered = st.session_state.filtered_image
+
+            noisy_mse = calculate_mse(original, noisy)
+            noisy_psnr = calculate_psnr(original, noisy)
+
+            filtered_mse = calculate_mse(original, filtered)
+            filtered_psnr = calculate_psnr(original, filtered)
+
+            st.write("Comparison against the original clean image:")
 
             metric_col1, metric_col2 = st.columns(2)
 
             with metric_col1:
+
+                st.markdown("**Noisy Image**")
+
                 st.metric(
-                    label="MSE",
-                    value=f"{mse_value:.4f}"
+                    "MSE",
+                    f"{noisy_mse:.4f}"
+                )
+
+                st.metric(
+                    "PSNR (dB)",
+                    f"{noisy_psnr:.4f}"
                 )
 
             with metric_col2:
+
+                st.markdown("**Filtered Image**")
+
                 st.metric(
-                    label="PSNR (dB)",
-                    value=(
-                        "∞" if np.isinf(psnr_value)
-                        else f"{psnr_value:.4f} dB"
-                    )
+                    "MSE",
+                    f"{filtered_mse:.4f}"
                 )
 
-    
-
+                st.metric(
+                    "PSNR (dB)",
+                    f"{filtered_psnr:.4f}"
+                )
+ 
+#-------------------------------------    
     if st.button("Back to Dashboard"):
         st.session_state.current_page = "Dashboard"
         st.rerun()
-#------------
+#-----------------------------------
 
 # --------------------------------------------------
 # 9. Main application controller
