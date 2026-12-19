@@ -319,22 +319,97 @@ def handle_auth_callback():
 # 8. Protected application
 # --------------------------------------------------
 
+
 def main_application():
 
+    # Main Dashboard Header
     st.title("Cloud Image Processing as a Service")
+
+    st.write(
+        "Welcome to the Cloud Image Processing Platform."
+    )
+
+    st.write(
+        "A cloud-based environment for experimental "
+        "digital image processing."
+    )
+
+    st.divider()
+
+    # User Information
+    st.subheader("User Workspace")
 
     st.success(
         f"Welcome, {st.session_state.user.email}"
     )
 
-    st.write(
-        "You are successfully authenticated."
-    )
+    st.divider()
 
+    # Dashboard Modules
+    st.subheader("Platform Modules")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+
+        st.markdown("### 🖼️ Image Upload")
+
+        st.write(
+            "Upload and manage digital images."
+        )
+
+        st.button(
+            "Open Image Upload",
+            use_container_width=True,
+            disabled=True
+        )
+
+        st.markdown("### 🧰 Algorithm Library")
+
+        st.write(
+            "Explore the available image processing algorithms."
+        )
+
+        st.button(
+            "Open Algorithm Library",
+            use_container_width=True,
+            disabled=True
+        )
+
+    with col2:
+
+        st.markdown("### 🧪 Experiments")
+
+        st.write(
+            "Configure and execute image processing experiments."
+        )
+
+        st.button(
+            "Open Experiments",
+            use_container_width=True,
+            disabled=True
+        )
+
+        st.markdown("### 📊 Results & Evaluation")
+
+        st.write(
+            "View processed images and quantitative results."
+        )
+
+        st.button(
+            "View Results",
+            use_container_width=True,
+            disabled=True
+        )
+
+    st.divider()
+
+    # Logout
     if st.button("Logout"):
 
         try:
             supabase.auth.sign_out()
+
         finally:
             st.session_state.user = None
             st.session_state.auth_page = "Login"
