@@ -1,4 +1,6 @@
 import streamlit as st
+import numpy as np
+from PIL import Image
 from supabase import create_client
 
 # --------------------------------------------------
@@ -419,7 +421,71 @@ def main_application():
             st.session_state.user = None
             st.session_state.auth_page = "Login"
             st.rerun()
+#------------
+# Image upload
 
+def image_upload_page():
+
+    st.header("Image Upload")
+
+    st.write(
+        "Upload a digital image to begin "
+        "your image processing experiments."
+    )
+
+    uploaded_file = st.file_uploader(
+        "Choose an image",
+        type=["png", "jpg", "jpeg"],
+        accept_multiple_files=False
+    )
+
+    if uploaded_file is not None:
+
+        image = Image.open(uploaded_file)
+
+        image_array = np.array(image)
+
+        st.subheader("Original Image")
+
+        st.image(
+            image,
+            caption="Uploaded Image",
+            use_container_width=True
+        )
+
+        st.subheader("Image Information")
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.write("**File Name:**", uploaded_file.name)
+            st.write("**Image Format:**", image.format)
+
+        with col2:
+            st.write("**Image Width:**", image.width)
+            st.write("**Image Height:**", image.height)
+
+        st.write("**Image Mode:**", image.mode)
+
+        st.write(
+            "**Array Shape:**",
+            image_array.shape
+        )
+
+        st.write(
+            "**Array Data Type:**",
+            image_array.dtype
+        )
+
+        st.session_state.uploaded_image = image.copy()
+
+        st.session_state.image_array = image_array
+
+        st.success(
+            "Image uploaded and converted successfully."
+        )
+
+#------------
 
 
 # --------------------------------------------------
