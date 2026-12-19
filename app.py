@@ -64,6 +64,7 @@ def show_message():
 # 5. Login
 # --------------------------------------------------
 
+
 def login_page():
 
     st.subheader("Login to Your Account")
@@ -94,9 +95,9 @@ def login_page():
                 st.session_state.auth_message = None
                 st.rerun()
 
-           except Exception as e:
-    st.error("Login failed.")
-    st.error(f"Technical details: {e}")
+            except Exception as e:
+                st.error("Login failed.")
+                st.exception(e)
 
     col1, col2 = st.columns(2)
 
@@ -109,7 +110,6 @@ def login_page():
         if st.button("Forgot Password?"):
             st.session_state.auth_page = "Forgot Password"
             st.rerun()
-
 
 # --------------------------------------------------
 # 6. Registration
