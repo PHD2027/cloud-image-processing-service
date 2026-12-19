@@ -443,12 +443,7 @@ def experiments_page():
 
     st.subheader("Original Image")
 
-    #st.image(
-     #   original_image,
-      #  caption="Uploaded Image",
-       # use_container_width=True
-    #)
-    #---------------------
+    
     #-----------------------------------------
     col1, col2 = st.columns(2)
     with col1:
@@ -461,7 +456,6 @@ def experiments_page():
         if "experiment_result" in st.session_state:
             st.image(
                 st.session_state.experiment_result,
-                #caption="Processed Image",
                 caption=f"Processed Image ({st.session_state.experiment_name})",
                 use_container_width=True
             )
@@ -552,7 +546,13 @@ def experiments_page():
             use_container_width=True
         )
 #---------------------
-
+        st.divider()
+        if st.button(
+            "Back to Dashboard",
+            use_container_width=True
+        ):
+            st.session_state.current_page = "Dashboard"
+            st.rerun()
 # --------------------------------------------------
 # 8. Protected application
 # --------------------------------------------------
