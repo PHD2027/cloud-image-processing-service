@@ -202,8 +202,10 @@ def forgot_password_page():
                     "a password reset email will be sent."
                 )
 
-            except Exception:
-                st.error("Unable to send the reset email.")
+           except Exception as e:
+                    st.error("Password reset failed.")
+                    st.write("Error type:", type(e).__name__)
+                    st.write("Error details:", str(e))
 
     if st.button("Back to Login"):
         st.session_state.auth_page = "Login"
