@@ -381,11 +381,13 @@ def main_application():
             "Explore the available image processing algorithms."
         )
 
-        st.button(
+        if st.button(
             "Open Algorithm Library",
-            use_container_width=True,
-            disabled=True
-        )
+            use_container_width=True
+        ):
+            st.session_state.current_page = "Algorithm Library"
+            st.rerun()
+        
 
     with col2:
 
@@ -422,6 +424,10 @@ def main_application():
         if st.button("Back to Dashboard"):
             st.session_state.current_page = "Dashboard"
             st.rerun()
+    #---------------
+    elif st.session_state.current_page == "Algorithm Library":
+
+        algorithm_library_page()
     #---------------
     # Logout
     if st.button("Logout"):
@@ -498,7 +504,54 @@ def image_upload_page():
         )
 
 #------------
+# --------------------------------------------------
+# Algorithm Library Page
+# --------------------------------------------------
 
+def algorithm_library_page():
+
+    st.header("Algorithm Library")
+
+    st.write(
+        "Explore and apply digital image processing "
+        "algorithms to your uploaded images."
+    )
+
+    st.divider()
+
+    st.subheader("Available Algorithm Categories")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("### 1. Image Denoising")
+        st.write("Noise removal and image restoration.")
+
+        st.markdown("### 2. Image Enhancement")
+        st.write("Improve image contrast and visual quality.")
+
+        st.markdown("### 3. Edge Detection")
+        st.write("Identify boundaries and image structures.")
+
+        st.markdown("### 4. Image Segmentation")
+        st.write("Partition images into meaningful regions.")
+
+    with col2:
+        st.markdown("### 5. Morphological Operations")
+        st.write("Analyze and process image shapes.")
+
+        st.markdown("### 6. Transform Methods")
+        st.write("Frequency and mathematical transforms.")
+
+        st.markdown("### 7. Image Compression")
+        st.write("Reduce image storage requirements.")
+
+    st.divider()
+
+    if st.button("Back to Dashboard"):
+        st.session_state.current_page = "Dashboard"
+        st.rerun()
+#------------
 
 # --------------------------------------------------
 # 9. Main application controller
