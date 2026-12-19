@@ -1,5 +1,6 @@
 import streamlit as st
 import numpy as np
+import cv2
 from PIL import Image
 from supabase import create_client
 
@@ -318,6 +319,21 @@ def handle_auth_callback():
 
         st.query_params.clear()
 
+#----------------
+# --------------------------------------------------
+# Mean Filter Algorithm
+# --------------------------------------------------
+
+def apply_mean_filter(image, kernel_size=3):
+
+    image_array = np.array(image)
+
+    filtered_image = cv2.blur(
+        image_array,
+        (kernel_size, kernel_size)
+    )
+
+    return Image.fromarray(filtered_image)
 #----------------
 
 # --------------------------------------------------
