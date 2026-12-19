@@ -37,9 +37,12 @@ if "user" not in st.session_state:
 if "auth_page" not in st.session_state:
     st.session_state.auth_page = "Login"
 
+# إضافة حالة التنقل بين صفحات المنصة
+if "current_page" not in st.session_state:
+    st.session_state.current_page = "Dashboard"
+
 if "auth_message" not in st.session_state:
     st.session_state.auth_message = None
-
 
 supabase = st.session_state.supabase
 
@@ -365,11 +368,12 @@ def main_application():
             "Upload and manage digital images."
         )
 
-        st.button(
-            "Open Image Upload",
-            use_container_width=True,
-            disabled=True
-        )
+       if st.button(
+             "Open Image Upload",
+              use_container_width=True
+       ):
+        st.session_state.current_page = "Image Upload"
+        st.rerun()
 
         st.markdown("### 🧰 Algorithm Library")
 
