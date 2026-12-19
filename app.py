@@ -762,6 +762,8 @@ def algorithm_library_page():
 
                     st.info("Apply Mean Filter to display the result.")
 
+        #----
+        
         # --------------------------------------------------
         # Step 4: Image Quality Evaluation
         # --------------------------------------------------
@@ -776,18 +778,24 @@ def algorithm_library_page():
             st.subheader("Image Quality Evaluation")
 
             original = st.session_state.uploaded_image
-
             noisy = st.session_state.noisy_image
-
             filtered = st.session_state.filtered_image
+
+            # Noisy Image Evaluation
 
             noisy_mse = calculate_mse(original, noisy)
             noisy_psnr = calculate_psnr(original, noisy)
+            noisy_ssim = calculate_ssim(original, noisy)
+
+            # Filtered Image Evaluation
 
             filtered_mse = calculate_mse(original, filtered)
             filtered_psnr = calculate_psnr(original, filtered)
+            filtered_ssim = calculate_ssim(original, filtered)
 
-            st.write("Comparison against the original clean image:")
+            st.write(
+                "Comparison against the original clean image:"
+            )
 
             metric_col1, metric_col2 = st.columns(2)
 
@@ -795,29 +803,19 @@ def algorithm_library_page():
 
                 st.markdown("**Noisy Image**")
 
-                st.metric(
-                    "MSE",
-                    f"{noisy_mse:.4f}"
-                )
-
-                st.metric(
-                    "PSNR (dB)",
-                    f"{noisy_psnr:.4f}"
-                )
+                st.metric("MSE", f"{noisy_mse:.4f}")
+                st.metric("PSNR (dB)", f"{noisy_psnr:.4f}")
+                st.metric("SSIM", f"{noisy_ssim:.4f}")
 
             with metric_col2:
 
                 st.markdown("**Filtered Image**")
 
-                st.metric(
-                    "MSE",
-                    f"{filtered_mse:.4f}"
-                )
+                st.metric("MSE", f"{filtered_mse:.4f}")
+                st.metric("PSNR (dB)", f"{filtered_psnr:.4f}")
+                st.metric("SSIM", f"{filtered_ssim:.4f}")
 
-                st.metric(
-                    "PSNR (dB)",
-                    f"{filtered_psnr:.4f}"
-                )
+       
  
 #-------------------------------------    
     if st.button("Back to Dashboard"):
