@@ -94,10 +94,9 @@ def login_page():
                 st.session_state.auth_message = None
                 st.rerun()
 
-            except Exception:
-                st.error(
-                    "Login failed. Check your email and password."
-                )
+           except Exception as e:
+    st.error("Login failed.")
+    st.error(f"Technical details: {e}")
 
     col1, col2 = st.columns(2)
 
