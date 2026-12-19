@@ -324,7 +324,7 @@ def main_application():
 
     # Main Dashboard Header
    # st.title("Cloud Image Processing as a Service")
-    st.title("Cloud Image Processing as a Service")
+    #st.title("Cloud Image Processing as a Service")
 
     st.caption(
         "A Cloud-Based Platform for Experimental Digital Image Processing"
