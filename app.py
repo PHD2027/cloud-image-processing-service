@@ -643,6 +643,9 @@ def main_application():
 
         algorithm_library_page()
     #---------------
+    elif st.session_state.current_page == "Experiments":
+        experiments_page()
+    #---------------
     # Logout
     if st.button("Logout"):
 
