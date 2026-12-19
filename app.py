@@ -337,6 +337,33 @@ def apply_mean_filter(image, kernel_size=3):
 #----------------
 
 # --------------------------------------------------
+# Gaussian Noise Generation
+# --------------------------------------------------
+
+def add_gaussian_noise(image, mean=0.0, sigma=25.0):
+
+    image_array = np.array(
+        image.convert("RGB")
+    ).astype(np.float32)
+
+    noise = np.random.normal(
+        mean,
+        sigma,
+        image_array.shape
+    )
+
+    noisy_image = image_array + noise
+
+    noisy_image = np.clip(
+        noisy_image,
+        0,
+        255
+    ).astype(np.uint8)
+
+    return Image.fromarray(noisy_image)
+#----------------
+
+# --------------------------------------------------
 # Image Quality Evaluation Metrics
 # --------------------------------------------------
 
