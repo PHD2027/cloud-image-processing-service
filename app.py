@@ -416,6 +416,123 @@ def calculate_ssim(original_image, processed_image):
 
     return ssim_value
 #---------------------
+#-----------------------------------------------------
+#إنشاء دالة Experiments
+#------------------------------------------------------
+def experiments_page():
+
+    st.title("Experiments")
+
+    st.write(
+        "Run digital image processing experiments "
+        "using algorithms from the Algorithm Library."
+    )
+
+    st.divider()
+
+    # Check whether an image has been uploaded
+    if "uploaded_image" not in st.session_state:
+
+        st.warning(
+            "Please upload an image before starting an experiment."
+        )
+
+        return
+
+    original_image = st.session_state.uploaded_image
+
+    st.subheader("Original Image")
+
+    st.image(
+        original_image,
+        caption="Uploaded Image",
+        use_container_width=True
+    )
+
+    st.divider()
+
+    # Select experiment
+    st.subheader("Select an Experiment")
+
+    experiment_type = st.selectbox(
+        "Choose an algorithm:",
+        [
+            "Gaussian Noise",
+            "Mean Filter"
+        ]
+    )
+
+    # Gaussian Noise Experiment
+    if experiment_type == "Gaussian Noise":
+
+        st.subheader("Gaussian Noise Parameters")
+
+        sigma = st.slider(
+            "Noise Standard Deviation (Sigma)",
+            min_value=5,
+            max_value=75,
+            value=25,
+            step=5
+        )
+
+        if st.button("Run Gaussian Noise Experiment"):
+
+            result = add_gaussian_noise(
+                original_image,
+                mean=0.0,
+                sigma=float(sigma)
+            )
+
+            st.session_state.experiment_result = result
+
+            st.session_state.experiment_name = "Gaussian Noise"
+
+            st.session_state.experiment_sigma = sigma
+
+    # Mean Filter Experiment
+    elif experiment_type == "Mean Filter":
+
+        st.subheader("Mean Filter Parameters")
+
+        kernel_size = st.select_slider(
+            "Kernel Size",
+            options=[3, 5, 7, 9, 11],
+            value=3
+        )
+
+        if st.button("Run Mean Filter Experiment"):
+
+            if "noisy_image" not in st.session_state:
+
+                st.warning(
+                    "Generate Gaussian Noise first using "
+                    "the Algorithm Library."
+                )
+
+            else:
+
+                result = apply_mean_filter(
+                    st.session_state.noisy_image,
+                    kernel_size=kernel_size
+                )
+
+                st.session_state.experiment_result = result
+
+                st.session_state.experiment_name = "Mean Filter"
+
+    # Display experiment result
+    if "experiment_result" in st.session_state:
+
+        st.divider()
+
+        st.subheader("Experiment Result")
+
+        st.image(
+            st.session_state.experiment_result,
+            caption=st.session_state.experiment_name,
+            use_container_width=True
+        )
+#---------------------
 
 # --------------------------------------------------
 # 8. Protected application
