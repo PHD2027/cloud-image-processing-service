@@ -323,7 +323,12 @@ def handle_auth_callback():
 def main_application():
 
     # Main Dashboard Header
+   # st.title("Cloud Image Processing as a Service")
     st.title("Cloud Image Processing as a Service")
+
+      st.caption(
+      "A Cloud-Based Platform for Experimental Digital Image Processing"
+    )
 
     st.write(
         "Welcome to the Cloud Image Processing Platform."
@@ -423,11 +428,7 @@ def main_application():
 
 handle_auth_callback()
 
-st.title("Cloud Image Processing as a Service")
-
-st.caption(
-    "A Cloud-Based Platform for Experimental Digital Image Processing"
-)
+st.title("Cloud Image Processing Platform")
 if st.session_state.user is not None:
 
     if st.session_state.auth_page == "Update Password":
