@@ -450,21 +450,20 @@ def experiments_page():
     #)
     #---------------------
     #-----------------------------------------
-        col1, col2 = st.columns(2)
-
-        with col1:
+    col1, col2 = st.columns(2)
+    with col1:
+        st.image(
+            original_image,
+            caption="Original Image",
+            use_container_width=True
+        )
+    with col2:
+        if "experiment_result" in st.session_state:
             st.image(
-                original_image,
-                caption="Original Image",
+                st.session_state.experiment_result,
+                caption="Processed Image",
                 use_container_width=True
             )
-        with col2:
-            if "experiment_result" in st.session_state:
-                st.image(
-                    st.session_state.experiment_result,
-                    caption="Processed Image",
-                    use_container_width=True
-                )
         #-----------------------------------------
     #---------------------
 
