@@ -342,7 +342,7 @@ def main_application():
 
 handle_auth_callback()
 
-st.title("Cloud Image Processing Platform")
+st.title("TEST VERSION 2026")
 
 if st.session_state.user is not None:
 
