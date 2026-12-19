@@ -1,6 +1,7 @@
 import streamlit as st
 import numpy as np
 import cv2
+from skimage.metrics import structural_similarity
 from PIL import Image
 from supabase import create_client
 
@@ -391,6 +392,30 @@ def calculate_psnr(original_image, processed_image):
     return psnr
 
 #----------------
+
+# --------------------------------------------------
+# SSIM - Structural Similarity Index
+# --------------------------------------------------
+
+def calculate_ssim(original_image, processed_image):
+
+    original = np.array(
+        original_image.convert("RGB")
+    )
+
+    processed = np.array(
+        processed_image.convert("RGB")
+    )
+
+    ssim_value = structural_similarity(
+        original,
+        processed,
+        channel_axis=2,
+        data_range=255
+    )
+
+    return ssim_value
+#---------------------
 
 # --------------------------------------------------
 # 8. Protected application
