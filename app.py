@@ -443,11 +443,30 @@ def experiments_page():
 
     st.subheader("Original Image")
 
-    st.image(
-        original_image,
-        caption="Uploaded Image",
-        use_container_width=True
-    )
+    #st.image(
+     #   original_image,
+      #  caption="Uploaded Image",
+       # use_container_width=True
+    #)
+    #---------------------
+    #-----------------------------------------
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.image(
+                original_image,
+                caption="Original Image",
+                use_container_width=True
+            )
+        with col2:
+            if "experiment_result" in st.session_state:
+                st.image(
+                    st.session_state.experiment_result,
+                    caption="Processed Image",
+                    use_container_width=True
+                )
+        #-----------------------------------------
+    #---------------------
 
     st.divider()
 
@@ -684,28 +703,12 @@ def image_upload_page():
 
         st.subheader("Original Image")
 
-        #st.image(
-         #   image,
-          #  caption="Uploaded Image",
-           # use_container_width=True
-        #)
-        #-----------------------------------------
-        col1, col2 = st.columns(2)
-
-        with col1:
-            st.image(
-                original_image,
-                caption="Original Image",
-                use_container_width=True
-            )
-        with col2:
-            if "experiment_result" in st.session_state:
-                st.image(
-                    st.session_state.experiment_result,
-                    caption="Processed Image",
-                    use_container_width=True
-                )
-        #-----------------------------------------
+        st.image(
+            image,
+            caption="Uploaded Image",
+            use_container_width=True
+        )
+        
 
         st.subheader("Image Information")
 
