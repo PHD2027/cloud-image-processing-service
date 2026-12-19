@@ -337,6 +337,35 @@ def apply_mean_filter(image, kernel_size=3):
 #----------------
 
 # --------------------------------------------------
+# Image Quality Evaluation Metrics
+# --------------------------------------------------
+
+def calculate_mse(original_image, processed_image):
+
+    original = np.array(original_image).astype(np.float64)
+    processed = np.array(processed_image).astype(np.float64)
+
+    mse = np.mean((original - processed) ** 2)
+
+    return mse
+
+
+def calculate_psnr(original_image, processed_image):
+
+    mse = calculate_mse(original_image, processed_image)
+
+    if mse == 0:
+        return float("inf")
+
+    max_pixel = 255.0
+
+    psnr = 10 * np.log10((max_pixel ** 2) / mse)
+
+    return psnr
+
+#----------------
+
+# --------------------------------------------------
 # 8. Protected application
 # --------------------------------------------------
 
