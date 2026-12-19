@@ -611,12 +611,14 @@ def main_application():
             "Configure and execute image processing experiments."
         )
 
-        st.button(
-            "Open Experiments",
-            use_container_width=True,
-            disabled=True
-        )
 
+        if st.button(
+            "Open Experiments",
+            use_container_width=True
+        ):
+            st.session_state.current_page = "Experiments"
+            st.rerun()
+        
         st.markdown("### 📊 Results & Evaluation")
 
         st.write(
