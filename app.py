@@ -65,6 +65,7 @@ def show_message():
 # --------------------------------------------------
 
 
+
 def login_page():
 
     st.subheader("Login to Your Account")
@@ -96,9 +97,9 @@ def login_page():
                 st.rerun()
 
             except Exception as e:
-    st.error("NEW LOGIN CODE IS RUNNING")
-    st.write("Error type:", type(e).__name__)
-    st.write("Error details:", str(e))
+                st.error("NEW LOGIN CODE IS RUNNING")
+                st.write("Error type:", type(e).__name__)
+                st.write("Error details:", str(e))
 
     col1, col2 = st.columns(2)
 
