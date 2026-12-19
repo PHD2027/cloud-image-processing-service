@@ -348,7 +348,7 @@ def main_application():
 
 handle_auth_callback()
 
-##st.title("Cloud Image Processing Platform")
+st.title("Cloud Image Processing Platform")
 
 if st.session_state.user is not None:
 
