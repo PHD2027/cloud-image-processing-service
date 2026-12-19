@@ -647,7 +647,43 @@ def algorithm_library_page():
                     st.session_state.filtered_image,
                     use_container_width=True
                 )
+                
+            #--------------------------
+            # Image Quality Evaluation
+            #--------------------------
 
+            st.divider()
+
+            st.subheader("Image Quality Evaluation")
+
+            mse_value = calculate_mse(
+                st.session_state.uploaded_image,
+                st.session_state.filtered_image
+            )
+
+            psnr_value = calculate_psnr(
+                st.session_state.uploaded_image,
+                st.session_state.filtered_image
+            )
+
+            metric_col1, metric_col2 = st.columns(2)
+
+            with metric_col1:
+                st.metric(
+                    label="MSE",
+                    value=f"{mse_value:.4f}"
+                )
+
+            with metric_col2:
+                st.metric(
+                    label="PSNR (dB)",
+                    value=(
+                        "∞" if np.isinf(psnr_value)
+                        else f"{psnr_value:.4f} dB"
+                    )
+                )
+
+    
 
     if st.button("Back to Dashboard"):
         st.session_state.current_page = "Dashboard"
