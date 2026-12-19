@@ -369,11 +369,11 @@ def main_application():
         )
 
         if st.button(
-           "Open Image Upload",
-              use_container_width=True
-       ):
-        st.session_state.current_page = "Image Upload"
-        st.rerun()
+            "Open Image Upload",
+            use_container_width=True
+        ):
+            st.session_state.current_page = "Image Upload"
+            st.rerun()
 
         st.markdown("### 🧰 Algorithm Library")
 
