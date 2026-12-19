@@ -417,11 +417,11 @@ def main_application():
     #----------------
     if st.session_state.current_page == "Image Upload":
 
-    image_upload_page()
+        image_upload_page()
 
-    if st.button("Back to Dashboard"):
-        st.session_state.current_page = "Dashboard"
-        st.rerun()
+        if st.button("Back to Dashboard"):
+            st.session_state.current_page = "Dashboard"
+            st.rerun()
     #---------------
     # Logout
     if st.button("Logout"):
