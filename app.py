@@ -948,6 +948,29 @@ def experiments_page():
             value=3,
             key="multiple_median_kernel"
         )
+    
+    gaussian_kernel_size = 3
+    gaussian_sigma = 1.0
+
+    if "Gaussian Filter" in selected_algorithms:
+
+        st.markdown("### Gaussian Filter Parameters")
+
+        gaussian_kernel_size = st.select_slider(
+            "Gaussian Filter Kernel Size",
+            options=[3, 5, 7, 9, 11],
+            value=3,
+            key="multiple_gaussian_kernel"
+        )
+
+        gaussian_sigma = st.slider(
+            "Gaussian Filter Sigma",
+            min_value=0.1,
+            max_value=5.0,
+            value=1.0,
+            step=0.1,
+            key="multiple_gaussian_sigma"
+        )   
 
     st.divider()
 
@@ -984,7 +1007,13 @@ def experiments_page():
                     results[algorithm] = apply_median_filter(
                         original_image.convert("RGB"),
                         kernel_size=median_kernel_size
-                    )      
+                    ) 
+                elif algorithm == "Gaussian Filter":
+                    results[algorithm] = apply_gaussian_filter(
+                        original_image.convert("RGB"),
+                        kernel_size=gaussian_kernel_size,
+                        sigma=gaussian_sigma
+                    )    
                 processing_times[algorithm] = (
                     time.perf_counter() - start_time
                 ) * 1000
