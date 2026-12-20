@@ -668,7 +668,7 @@ def experiments_page():
             "Median Filter Kernel Size",
             options=[3, 5, 7, 9, 11],
             value=3,
-            key="sequential_median_kernel"
+            key="sequential_median_kernel_stage3"
         )
     
         st.divider()
