@@ -1024,31 +1024,46 @@ def results_page():
     evaluation_data = []
 
     for algorithm, result in processed_results:
-
-        result_rgb = result.convert("RGB")
-
-        mse = calculate_mse(
-            original_image,
-            result_rgb
-        )
-
-        psnr = calculate_psnr(
-            original_image,
-            result_rgb
-        )
-
-        ssim = calculate_ssim(
-            original_image,
-            result_rgb
-        )
-
+    
+        mse = calculate_mse(original_image, result)
+        psnr = calculate_psnr(original_image, result)
+        ssim = calculate_ssim(original_image, result)
+    
+        processing_time = None
+    
+        if algorithm == st.session_state.get("experiment_name"):
+            processing_time = st.session_state.get(
+                "experiment_processing_time"
+            )
+    
+        elif algorithm == "Sequential: Gaussian Noise":
+            processing_time = st.session_state.get(
+                "sequential_noise_time"
+            )
+    
+        elif algorithm == "Sequential: Mean Filter":
+            processing_time = st.session_state.get(
+                "sequential_filter_time"
+            )
+    
+        elif algorithm.startswith("Multiple: "):
+            original_algorithm = algorithm.replace("Multiple: ", "")
+    
+            processing_time = st.session_state.get(
+                "multiple_processing_times", {}
+            ).get(original_algorithm)
+    
         evaluation_data.append({
             "Algorithm": algorithm,
             "MSE": round(float(mse), 4),
             "PSNR (dB)": round(float(psnr), 4),
-            "SSIM": round(float(ssim), 4)
+            "SSIM": round(float(ssim), 4),
+            "Processing Time (ms)": (
+                round(float(processing_time), 3)
+                if processing_time is not None
+                else None
+            )
         })
-
     # Display comparison table
     st.markdown("### Performance Comparison Table")
 
