@@ -1046,15 +1046,27 @@ def results_page():
 
     st.markdown("### Mean Squared Error (MSE)")
 
-    st.bar_chart(chart_data["MSE"])
+    #st.bar_chart(chart_data["MSE"])
+    st.bar_chart(
+        chart_data["MSE"],
+        height=200
+    )
 
     st.markdown("### Peak Signal-to-Noise Ratio (PSNR)")
 
-    st.bar_chart(chart_data["PSNR (dB)"])
+    #st.bar_chart(chart_data["PSNR (dB)"])
+    st.bar_chart(
+        chart_data["PSNR (dB)"],
+        height=200
+    )
 
     st.markdown("### Structural Similarity Index (SSIM)")
 
-    st.bar_chart(chart_data["SSIM"])
+    #st.bar_chart(chart_data["SSIM"])
+    st.bar_chart(
+        chart_data["SSIM"],
+        height=200
+    )
 
     st.divider()
 
@@ -1219,7 +1231,7 @@ def image_upload_page():
         st.image(
             image,
             caption="Uploaded Image",
-            use_container_width=True
+            width=350
         )
         
 
