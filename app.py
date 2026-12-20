@@ -1065,7 +1065,7 @@ def results_page():
         bargap=0.6
     )
 
-st.plotly_chart(fig_mse, use_container_width=True)
+    st.plotly_chart(fig_mse, use_container_width=True)
 
     st.markdown("### Peak Signal-to-Noise Ratio (PSNR)")
 
