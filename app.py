@@ -836,12 +836,12 @@ def experiments_page():
     # Stage 3: Median Filter
     st.markdown("### Stage 3: Median Filter")
 
-        median_kernel_size = st.select_slider(
-            "Median Filter Kernel Size",
-            options=[3, 5, 7, 9, 11],
-            value=3,
-            key="sequential_median_kernel"
-        )
+    median_kernel_size = st.select_slider(
+        "Median Filter Kernel Size",
+        options=[3, 5, 7, 9, 11],
+        value=3,
+        key="sequential_median_kernel"
+    )
     median_kernel_size = 3
 
     if "Median Filter" in selected_algorithms:
