@@ -809,8 +809,9 @@ def experiments_page():
         [
             "Gaussian Noise",
             "Mean Filter"
+            "Median Filter"
         ],
-        default=["Gaussian Noise", "Mean Filter"],
+        default=["Gaussian Noise", "Mean Filter", "Mean Filter"],
         key="multiple_algorithms"
     )
 
@@ -833,6 +834,15 @@ def experiments_page():
             key="multiple_kernel"
         )
     
+    median_kernel_size = 3
+
+    if "Median Filter" in selected_algorithms:
+        median_kernel_size = st.select_slider(
+            "Median Filter Kernel Size",
+            options=[3, 5, 7, 9, 11],
+            value=3,
+            key="multiple_median_kernel"
+        )
 
     st.divider()
 
@@ -859,7 +869,12 @@ def experiments_page():
                     original_image.convert("RGB"),
                     kernel_size=kernel_size
                 )
-    
+            elif algorithm == "Median Filter":
+
+                results[algorithm] = apply_median_filter(
+                    original_image.convert("RGB"),
+                    kernel_size=median_kernel_size
+                )      
             processing_times[algorithm] = (
                 time.perf_counter() - start_time
             ) * 1000
@@ -942,18 +957,7 @@ def experiments_page():
 
         else:
             st.warning("Please select at least one algorithm.")
-    #elif experiment_mode == "Multiple / Parallel Processing":
-
-        #st.subheader("Multiple Algorithm Processing")
-
-        #st.info(
-         #   "This processing mode will allow users "
-          #  "to apply and compare multiple algorithms independently."
-        #)
-
-        #st.write(
-         #   "Example: Mean Filter, Median Filter, and Wavelet Denoising."
-        #)
+    
 
     # --------------------------------------------------
     # Back to Dashboard
