@@ -686,6 +686,17 @@ def experiments_page():
             filter_time = (
                 time.perf_counter() - filter_start
             ) * 1000
+            # Step 3: Median Filter
+            median_start = time.perf_counter()
+
+            median_filtered_image = apply_median_filter(
+                filtered_image,
+                kernel_size=median_kernel_size
+            )
+
+            median_time = (
+                time.perf_counter() - median_start
+            ) * 1000
 
             # Total processing time
             total_time = (
@@ -695,10 +706,15 @@ def experiments_page():
             # Save experiment results
             st.session_state.sequential_noisy_image = noisy_image
             st.session_state.sequential_filtered_image = filtered_image
+            
+            st.session_state.sequential_median_image = (
+                median_filtered_image
+            )
         
             # Save processing times
             st.session_state.sequential_noise_time = noise_time
             st.session_state.sequential_filter_time = filter_time
+            st.session_state.sequential_median_time = median_time
             st.session_state.sequential_total_time = total_time
         
             st.success(
