@@ -729,29 +729,33 @@ def experiments_page():
     
             st.subheader("Sequential Processing Results")
     
-            col1, col2, col3 = st.columns(3)
-    
+            col1, col2, col3, col4 = st.columns(4)
+
             with col1:
-    
                 st.image(
                     original_image,
                     caption="Original Image",
                     use_container_width=True
                 )
-    
+
             with col2:
-    
                 st.image(
                     st.session_state.sequential_noisy_image,
                     caption="Gaussian Noise",
                     use_container_width=True
                 )
-    
+
             with col3:
-    
                 st.image(
                     st.session_state.sequential_filtered_image,
-                    caption="Mean Filter Result",
+                    caption="Mean Filter",
+                    use_container_width=True
+                )
+
+            with col4:
+                st.image(
+                    st.session_state.sequential_median_image,
+                    caption="Median Filter (Final)",
                     use_container_width=True
                 )
     
@@ -763,11 +767,15 @@ def experiments_page():
             noisy = st.session_state.sequential_noisy_image
     
             filtered = st.session_state.sequential_filtered_image
+            median_filtered = (
+                st.session_state.sequential_median_image
+            )
     
             # Convert all images to RGB before evaluation
             original_rgb = original_image.convert("RGB")
             noisy_rgb = noisy.convert("RGB")
             filtered_rgb = filtered.convert("RGB")
+            median_rgb = median_filtered.convert("RGB")
             
             # Evaluate Noisy Image
             noisy_mse = calculate_mse(original_rgb, noisy_rgb)
@@ -779,32 +787,35 @@ def experiments_page():
             filtered_psnr = calculate_psnr(original_rgb, filtered_rgb)
             filtered_ssim = calculate_ssim(original_rgb, filtered_rgb)
             
+            # Evaluate Median Filtered Image
+            median_mse = calculate_mse(original_rgb, median_rgb)
+            median_psnr = calculate_psnr(original_rgb, median_rgb)
+            median_ssim = calculate_ssim(original_rgb, median_rgb)
+            
                
             st.write(
                 "Comparison against the original clean image:"
             )
     
-            metric_col1, metric_col2 = st.columns(2)
-    
+            metric_col1, metric_col2, metric_col3 = st.columns(3)
+
             with metric_col1:
-    
                 st.markdown("**Noisy Image**")
-    
                 st.metric("MSE", f"{noisy_mse:.4f}")
-    
                 st.metric("PSNR (dB)", f"{noisy_psnr:.4f}")
-    
                 st.metric("SSIM", f"{noisy_ssim:.4f}")
-    
+
             with metric_col2:
-    
-                st.markdown("**Filtered Image**")
-    
+                st.markdown("**Mean Filter**")
                 st.metric("MSE", f"{filtered_mse:.4f}")
-    
                 st.metric("PSNR (dB)", f"{filtered_psnr:.4f}")
-    
                 st.metric("SSIM", f"{filtered_ssim:.4f}")
+
+            with metric_col3:
+                st.markdown("**Median Filter**")
+                st.metric("MSE", f"{median_mse:.4f}")
+                st.metric("PSNR (dB)", f"{median_psnr:.4f}")
+                st.metric("SSIM", f"{median_ssim:.4f}")
 
     
     # --------------------------------------------------
