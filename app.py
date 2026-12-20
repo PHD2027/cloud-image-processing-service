@@ -607,7 +607,53 @@ def experiments_page():
 
                 st.session_state.experiment_processing_time = (
                     processing_time
-                )       
+                )  
+        #---------------------------
+        # Gaussian Filter Parameters
+        #---------------------------
+        elif algorithm == "Gaussian Filter":
+
+            st.subheader("Gaussian Filter Parameters")
+
+            gaussian_kernel_size = st.select_slider(
+                "Kernel Size",
+                options=[3, 5, 7, 9, 11],
+                value=3,
+                key="single_gaussian_kernel"
+            )
+
+            gaussian_sigma = st.slider(
+                "Sigma",
+                min_value=0.1,
+                max_value=5.0,
+                value=1.0,
+                step=0.1,
+                key="single_gaussian_sigma"
+            )
+
+            if st.button("Run Experiment"):
+
+                start_time = time.perf_counter()
+
+                result = apply_gaussian_filter(
+                    original_image,
+                    kernel_size=gaussian_kernel_size,
+                    sigma=gaussian_sigma
+                )
+
+                processing_time = (
+                    time.perf_counter() - start_time
+                ) * 1000
+
+                st.session_state.experiment_result = result
+
+                st.session_state.experiment_name = (
+                    "Image processed using Gaussian Filter"
+                )
+
+                st.session_state.experiment_processing_time = (
+                    processing_time
+                )        
 
         # --------------------------------------------------
         # Step 3: Display Results
