@@ -498,7 +498,8 @@ def experiments_page():
             [
                 "Gaussian Noise",
                 "Mean Filter", 
-                "Median Filter"
+                "Median Filter",
+                "Gaussian Filter"
             ]
         )
 
