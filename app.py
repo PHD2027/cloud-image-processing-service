@@ -464,18 +464,24 @@ def experiments_page():
 
     st.divider()
 
-    # Select experiment
-    st.subheader("Select an Experiment")
+    #------------------
+    # Select Experiment Mode
+    #------------------
+    st.subheader("Select Experiment Mode")
 
-    experiment_type = st.selectbox(
-        "Choose an algorithm:",
+    experiment_mode = st.selectbox(
+        "Choose the experiment type:",
         [
-            "Gaussian Noise",
-            "Mean Filter"
+            "Single Algorithm Processing",
+            "Sequential Processing",
+            "Multiple / Parallel Processing"
         ]
     )
+    
 
+    #-------------------------
     # Gaussian Noise Experiment
+    #--------------------------
     if experiment_type == "Gaussian Noise":
 
         st.subheader("Gaussian Noise Parameters")
