@@ -948,40 +948,22 @@ def results_page():
         return
 
     # --------------------------------------------------
-    # Section 1: Original Image
+    # Section 1&2: Original and Processed Images
     # --------------------------------------------------
 
-    st.subheader("Original Image")
+    st.subheader("Original and Processed Images")
+    display_results = [
+        ("Original Image", original_image)
+    ] + processed_results
 
-    st.image(
-        original_image,
-        caption="Original Uploaded Image",
-        use_container_width=True
-    )
-
-    st.divider()
-
-    # --------------------------------------------------
-    # Section 2: Processed Images
-    # --------------------------------------------------
-
-    st.subheader("Processed Images")
-
-    for index in range(0, len(processed_results), 2):
-
+    for index in range(0, len(display_results), 2):
         columns = st.columns(2)
-
         for offset in range(2):
-
             result_index = index + offset
-
-            if result_index >= len(processed_results):
+            if result_index >= len(display_results):
                 break
-
-            algorithm, result = processed_results[result_index]
-
+            algorithm, result = display_results[result_index]
             with columns[offset]:
-
                 st.image(
                     result,
                     caption=algorithm,
