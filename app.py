@@ -812,7 +812,7 @@ def experiments_page():
             "Median Filter"
         ],
         default=["Gaussian Noise", "Mean Filter", "Mean Filter"],
-        key="multiple_algorithms"
+        key="multiple_algorithms_v2"
     )
 
     sigma = 25
