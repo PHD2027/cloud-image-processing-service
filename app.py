@@ -1138,6 +1138,28 @@ def results_page():
     )
     st.plotly_chart(fig_ssim, use_container_width=True)
 
+    # -----------------------------------------
+    # Processing Time Comparison
+    # -----------------------------------------
+
+    st.markdown("### Processing Time Comparison")
+
+    fig_time = px.bar(
+        chart_data.reset_index(),
+        x="Algorithm",
+        y="Processing Time (ms)",
+        title="Algorithm Processing Time (ms)"
+    )
+
+    fig_time.update_traces(width=0.35)
+
+    fig_time.update_layout(
+        height=400,
+        bargap=0.6
+    )
+
+    st.plotly_chart(fig_time, use_container_width=True)
+
     st.divider()
 
     # Back to Dashboard
