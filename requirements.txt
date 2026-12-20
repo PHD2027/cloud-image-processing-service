@@ -6,3 +6,4 @@ scipy
 supabase==2.33.0
 opencv-python-headless
 scikit-image
+plotly
