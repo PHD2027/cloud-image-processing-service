@@ -715,13 +715,11 @@ def experiments_page():
     # --------------------------------------------------
 
     elif experiment_mode == "Multiple / Parallel Processing":
-
-    st.subheader("Multiple / Parallel Processing")
-
-    st.write(
-        "Select multiple algorithms to process "
-        "the original image independently."
-    )
+        st.subheader("Multiple / Parallel Processing")
+        st.write(
+            "Select multiple algorithms to process "
+            "the original image independently."
+        )
 
     st.divider()
 
