@@ -477,7 +477,8 @@ def experiments_page():
             "Multiple / Parallel Processing"
         ]
     )
-    
+    experiment_type = experiment_mode
+        
 
     #-------------------------
     # Gaussian Noise Experiment
