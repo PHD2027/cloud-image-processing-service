@@ -617,9 +617,9 @@ def experiments_page():
     
             st.session_state.sequential_filtered_image = filtered_image
     
-            st.session_state.sequential_sigma = sigma
+            #st.session_state.sequential_sigma = sigma
     
-            st.session_state.sequential_kernel = kernel_size
+            #st.session_state.sequential_kernel = kernel_size
     
             st.success(
                 "Sequential processing completed successfully."
