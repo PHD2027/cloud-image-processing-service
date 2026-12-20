@@ -419,55 +419,32 @@ def calculate_ssim(original_image, processed_image):
 #-----------------------------------------------------
 #إنشاء دالة Experiments
 #------------------------------------------------------
+
 def experiments_page():
 
     st.title("Experiments")
 
     st.write(
-        "Run digital image processing experiments "
-        "using algorithms from the Algorithm Library."
+        "Configure and run digital image processing experiments."
     )
 
     st.divider()
 
-    # Check whether an image has been uploaded
+    # Check uploaded image
     if "uploaded_image" not in st.session_state:
 
         st.warning(
             "Please upload an image before starting an experiment."
         )
-
         return
 
     original_image = st.session_state.uploaded_image
 
-    st.subheader("Original Image")
+    # --------------------------------------------------
+    # Step 1: Select Experiment Mode
+    # --------------------------------------------------
 
-    
-    #-----------------------------------------
-    col1, col2 = st.columns(2)
-    with col1:
-        st.image(
-            original_image,
-            caption="Original Image",
-            use_container_width=True
-        )
-    with col2:
-        if "experiment_result" in st.session_state:
-            st.image(
-                st.session_state.experiment_result,
-                caption=f"Processed Image ({st.session_state.experiment_name})",
-                use_container_width=True
-            )
-        #-----------------------------------------
-    #---------------------
-
-    st.divider()
-
-    #------------------
-    # Select Experiment Mode
-    #------------------
-    st.subheader("Select Experiment Mode")
+    st.subheader("Step 1: Select Experiment Mode")
 
     experiment_mode = st.selectbox(
         "Choose the experiment type:",
@@ -477,91 +454,154 @@ def experiments_page():
             "Multiple / Parallel Processing"
         ]
     )
-    experiment_type = experiment_mode
-        
 
-    #-------------------------
-    # Gaussian Noise Experiment
-    #--------------------------
-    if experiment_type == "Gaussian Noise":
+    st.divider()
 
-        st.subheader("Gaussian Noise Parameters")
+    # --------------------------------------------------
+    # Step 2: Single Algorithm Processing
+    # --------------------------------------------------
 
-        sigma = st.slider(
-            "Noise Standard Deviation (Sigma)",
-            min_value=5,
-            max_value=75,
-            value=25,
-            step=5
+    if experiment_mode == "Single Algorithm Processing":
+
+        st.subheader("Step 2: Select an Algorithm")
+
+        algorithm = st.selectbox(
+            "Choose an algorithm:",
+            [
+                "Gaussian Noise",
+                "Mean Filter"
+            ]
         )
 
-        if st.button("Run Gaussian Noise Experiment"):
+        # Gaussian Noise Parameters
+        if algorithm == "Gaussian Noise":
 
-            result = add_gaussian_noise(
-                original_image,
-                mean=0.0,
-                sigma=float(sigma)
+            st.subheader("Gaussian Noise Parameters")
+
+            sigma = st.slider(
+                "Noise Standard Deviation (Sigma)",
+                min_value=5,
+                max_value=75,
+                value=25,
+                step=5
             )
 
-            st.session_state.experiment_result = result
+            if st.button("Run Experiment"):
 
-            st.session_state.experiment_name = "Image affected by Gaussian Noise"
-
-            st.session_state.experiment_sigma = sigma
-    #-----------------------
-    # Mean Filter Experiment
-    #------------------------
-    elif experiment_type == "Mean Filter":
-
-        st.subheader("Mean Filter Parameters")
-
-        kernel_size = st.select_slider(
-            "Kernel Size",
-            options=[3, 5, 7, 9, 11],
-            value=3
-        )
-
-        if st.button("Run Mean Filter Experiment"):
-
-            if "noisy_image" not in st.session_state:
-
-                st.warning(
-                    "Generate Gaussian Noise first using "
-                    "the Algorithm Library."
+                result = add_gaussian_noise(
+                    original_image,
+                    mean=0.0,
+                    sigma=float(sigma)
                 )
 
-            else:
+                st.session_state.experiment_result = result
+
+                st.session_state.experiment_name = (
+                    "Image affected by Gaussian Noise"
+                )
+
+                st.session_state.experiment_sigma = sigma
+
+        # Mean Filter Parameters
+        elif algorithm == "Mean Filter":
+
+            st.subheader("Mean Filter Parameters")
+
+            kernel_size = st.select_slider(
+                "Kernel Size",
+                options=[3, 5, 7, 9, 11],
+                value=3
+            )
+
+            if st.button("Run Experiment"):
 
                 result = apply_mean_filter(
-                    st.session_state.noisy_image,
+                    original_image.convert("RGB"),
                     kernel_size=kernel_size
                 )
 
                 st.session_state.experiment_result = result
 
-                st.session_state.experiment_name = "Image processed using Mean Filter"
-    #---------------------------
-    # Display experiment result
-    #---------------------------
-    if "experiment_result" in st.session_state:
+                st.session_state.experiment_name = (
+                    "Image processed using Mean Filter"
+                )
 
-        st.divider()
+                st.session_state.experiment_kernel = kernel_size
 
-        st.subheader("Experiment Result")
+        # --------------------------------------------------
+        # Step 3: Display Results
+        # --------------------------------------------------
 
-        st.image(
-            st.session_state.experiment_result,
-            caption=st.session_state.experiment_name,
-            use_container_width=True
+        if "experiment_result" in st.session_state:
+
+            st.divider()
+
+            st.subheader("Experiment Results")
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+
+                st.image(
+                    original_image,
+                    caption="Original Image",
+                    use_container_width=True
+                )
+
+            with col2:
+
+                st.image(
+                    st.session_state.experiment_result,
+                    caption=st.session_state.experiment_name,
+                    use_container_width=True
+                )
+
+    # --------------------------------------------------
+    # Sequential Processing
+    # --------------------------------------------------
+
+    elif experiment_mode == "Sequential Processing":
+
+        st.subheader("Sequential Processing")
+
+        st.info(
+            "This processing mode will allow users "
+            "to apply multiple algorithms sequentially."
         )
-#---------------------
+
+        st.write(
+            "Example: Gaussian Noise followed by Mean Filter."
+        )
+
+    # --------------------------------------------------
+    # Multiple / Parallel Processing
+    # --------------------------------------------------
+
+    elif experiment_mode == "Multiple / Parallel Processing":
+
+        st.subheader("Multiple Algorithm Processing")
+
+        st.info(
+            "This processing mode will allow users "
+            "to apply and compare multiple algorithms independently."
+        )
+
+        st.write(
+            "Example: Mean Filter, Median Filter, and Wavelet Denoising."
+        )
+
+    # --------------------------------------------------
+    # Back to Dashboard
+    # --------------------------------------------------
+
     st.divider()
-    if st.button(
-        "Back to Dashboard",
-        #use_container_width=True
-    ):
+
+    if st.button("Back to Dashboard"):
+
         st.session_state.current_page = "Dashboard"
         st.rerun()
+
+
 # --------------------------------------------------
 # 8. Protected application
 # --------------------------------------------------
