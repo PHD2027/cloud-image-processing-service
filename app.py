@@ -859,9 +859,10 @@ def experiments_page():
         [
             "Gaussian Noise",
             "Mean Filter",
-            "Median Filter"
+            "Median Filter",
+            "Gaussian Filter"
         ],
-        default=["Gaussian Noise", "Mean Filter", "Mean Filter"],
+        default=[],
         key="multiple_algorithms_v2"
     )
 
@@ -905,47 +906,52 @@ def experiments_page():
     st.divider()
 
     if st.button("Run Multiple Processing"):
+        if not selected_algorithms:
+            st.warning(
+                "Please select at least one processing algorithm."
+            )
+        else:
 
-        results = {}
-        processing_times = {}
+            results = {}
+            processing_times = {}
+        
+            for algorithm in selected_algorithms:
+        
+                start_time = time.perf_counter()
+        
+                if algorithm == "Gaussian Noise":
+        
+                    results[algorithm] = add_gaussian_noise(
+                        original_image,
+                        mean=0.0,
+                        sigma=float(sigma)
+                    )
+        
+                elif algorithm == "Mean Filter":
+        
+                    results[algorithm] = apply_mean_filter(
+                        original_image.convert("RGB"),
+                        kernel_size=kernel_size
+                    )
+                elif algorithm == "Median Filter":
     
-        for algorithm in selected_algorithms:
-    
-            start_time = time.perf_counter()
-    
-            if algorithm == "Gaussian Noise":
-    
-                results[algorithm] = add_gaussian_noise(
-                    original_image,
-                    mean=0.0,
-                    sigma=float(sigma)
-                )
-    
-            elif algorithm == "Mean Filter":
-    
-                results[algorithm] = apply_mean_filter(
-                    original_image.convert("RGB"),
-                    kernel_size=kernel_size
-                )
-            elif algorithm == "Median Filter":
-
-                results[algorithm] = apply_median_filter(
-                    original_image.convert("RGB"),
-                    kernel_size=median_kernel_size
-                )      
-            processing_times[algorithm] = (
-                time.perf_counter() - start_time
-            ) * 1000
-    
-        st.session_state.multiple_results = results
-    
-        st.session_state.multiple_processing_times = (
-            processing_times
-        )
-    
-        st.success(
-            "Multiple processing completed successfully."
-        )
+                    results[algorithm] = apply_median_filter(
+                        original_image.convert("RGB"),
+                        kernel_size=median_kernel_size
+                    )      
+                processing_times[algorithm] = (
+                    time.perf_counter() - start_time
+                ) * 1000
+        
+            st.session_state.multiple_results = results
+        
+            st.session_state.multiple_processing_times = (
+                processing_times
+            )
+        
+            st.success(
+                "Multiple processing completed successfully."
+            )
    
     if "multiple_results" in st.session_state:
 
