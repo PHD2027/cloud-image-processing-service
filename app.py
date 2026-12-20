@@ -862,7 +862,7 @@ def experiments_page():
             "Median Filter",
             "Gaussian Filter"
         ],
-        default=[],
+        default=["Gaussian Noise"],
         key="multiple_algorithms_v2"
     )
 
