@@ -1084,10 +1084,7 @@ def results_page():
     st.markdown("### Structural Similarity Index (SSIM)")
 
     #st.bar_chart(chart_data["SSIM"])
-    st.bar_chart(
-        chart_data["SSIM"],
-        height=200
-    )
+  
     fig_ssim = px.bar(
         chart_data.reset_index(),
         x="Algorithm",
@@ -1096,7 +1093,7 @@ def results_page():
     )
     fig_ssim.update_traces(width=0.35)
     fig_ssim.update_layout(
-        height=300,
+        height=400,
         bargap=0.6
     )
     st.plotly_chart(fig_ssim, use_container_width=True)
