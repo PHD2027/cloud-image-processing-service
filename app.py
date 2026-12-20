@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 import cv2
 import plotly.express as px
+import time
 from skimage.metrics import structural_similarity
 from PIL import Image
 from supabase import create_client
@@ -490,11 +491,15 @@ def experiments_page():
 
             if st.button("Run Experiment"):
 
+                start_time = time.perf_counter()
                 result = add_gaussian_noise(
                     original_image,
                     mean=0.0,
                     sigma=float(sigma)
                 )
+                processing_time = (
+                    time.perf_counter() - start_time
+                ) * 1000
 
                 st.session_state.experiment_result = result
 
@@ -503,6 +508,9 @@ def experiments_page():
                 )
 
                 st.session_state.experiment_sigma = sigma
+                st.session_state.experiment_processing_time = (
+                    processing_time
+                )
 
         # Mean Filter Parameters
         elif algorithm == "Mean Filter":
@@ -517,10 +525,15 @@ def experiments_page():
 
             if st.button("Run Experiment"):
 
+                start_time = time.perf_counter()
                 result = apply_mean_filter(
                     original_image.convert("RGB"),
                     kernel_size=kernel_size
                 )
+                processing_time = (
+                    time.perf_counter() - start_time
+                ) * 1000
+                
 
                 st.session_state.experiment_result = result
 
@@ -529,6 +542,9 @@ def experiments_page():
                 )
 
                 st.session_state.experiment_kernel = kernel_size
+                st.session_state.experiment_processing_time = (
+                    processing_time
+                )
 
         # --------------------------------------------------
         # Step 3: Display Results
