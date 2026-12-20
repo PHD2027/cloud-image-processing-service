@@ -1,5 +1,6 @@
 import streamlit as st
 import numpy as np
+import pandas as pd
 import cv2
 from skimage.metrics import structural_similarity
 from PIL import Image
@@ -872,7 +873,196 @@ def experiments_page():
         st.session_state.current_page = "Dashboard"
         st.rerun()
 
+# --------------------------------------------------
+# Results & Evaluation Page
+# --------------------------------------------------
 
+def results_page():
+
+    st.title("Results & Evaluation")
+
+    st.write(
+        "Review processed images and compare "
+        "their quantitative quality measurements."
+    )
+
+    st.divider()
+
+    # Check uploaded image
+    if "uploaded_image" not in st.session_state:
+
+        st.warning(
+            "Please upload an image and run an experiment first."
+        )
+        return
+
+    original_image = st.session_state.uploaded_image.convert("RGB")
+
+    # Collect available processing results
+    processed_results = []
+
+    # 1. Single Algorithm Result
+    if "experiment_result" in st.session_state:
+
+        processed_results.append((
+            st.session_state.get(
+                "experiment_name",
+                "Single Algorithm Result"
+            ),
+            st.session_state.experiment_result
+        ))
+
+    # 2. Sequential Processing Results
+    if "sequential_noisy_image" in st.session_state:
+
+        processed_results.append((
+            "Sequential: Gaussian Noise",
+            st.session_state.sequential_noisy_image
+        ))
+
+    if "sequential_filtered_image" in st.session_state:
+
+        processed_results.append((
+            "Sequential: Mean Filter",
+            st.session_state.sequential_filtered_image
+        ))
+
+    # 3. Multiple Processing Results
+    if "multiple_results" in st.session_state:
+
+        for algorithm, result in st.session_state.multiple_results.items():
+
+            processed_results.append((
+                "Multiple: " + algorithm,
+                result
+            ))
+
+    # Check whether results exist
+    if not processed_results:
+
+        st.info(
+            "No experiment results are available yet. "
+            "Please run an experiment first."
+        )
+        return
+
+    # --------------------------------------------------
+    # Section 1: Original Image
+    # --------------------------------------------------
+
+    st.subheader("Original Image")
+
+    st.image(
+        original_image,
+        caption="Original Uploaded Image",
+        use_container_width=True
+    )
+
+    st.divider()
+
+    # --------------------------------------------------
+    # Section 2: Processed Images
+    # --------------------------------------------------
+
+    st.subheader("Processed Images")
+
+    for index in range(0, len(processed_results), 2):
+
+        columns = st.columns(2)
+
+        for offset in range(2):
+
+            result_index = index + offset
+
+            if result_index >= len(processed_results):
+                break
+
+            algorithm, result = processed_results[result_index]
+
+            with columns[offset]:
+
+                st.image(
+                    result,
+                    caption=algorithm,
+                    use_container_width=True
+                )
+
+    st.divider()
+
+    # --------------------------------------------------
+    # Section 3: Image Quality Evaluation
+    # --------------------------------------------------
+
+    st.subheader("Image Quality Evaluation")
+
+    evaluation_data = []
+
+    for algorithm, result in processed_results:
+
+        result_rgb = result.convert("RGB")
+
+        mse = calculate_mse(
+            original_image,
+            result_rgb
+        )
+
+        psnr = calculate_psnr(
+            original_image,
+            result_rgb
+        )
+
+        ssim = calculate_ssim(
+            original_image,
+            result_rgb
+        )
+
+        evaluation_data.append({
+            "Algorithm": algorithm,
+            "MSE": round(float(mse), 4),
+            "PSNR (dB)": round(float(psnr), 4),
+            "SSIM": round(float(ssim), 4)
+        })
+
+    # Display comparison table
+    st.markdown("### Performance Comparison Table")
+
+    results_df = pd.DataFrame(evaluation_data)
+
+    st.dataframe(
+        results_df,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.divider()
+
+    # --------------------------------------------------
+    # Section 4: Comparison Charts
+    # --------------------------------------------------
+
+    st.subheader("Visual Comparison")
+
+    chart_data = results_df.set_index("Algorithm")
+
+    st.markdown("### Mean Squared Error (MSE)")
+
+    st.bar_chart(chart_data["MSE"])
+
+    st.markdown("### Peak Signal-to-Noise Ratio (PSNR)")
+
+    st.bar_chart(chart_data["PSNR (dB)"])
+
+    st.markdown("### Structural Similarity Index (SSIM)")
+
+    st.bar_chart(chart_data["SSIM"])
+
+    st.divider()
+
+    # Back to Dashboard
+    if st.button("Back to Dashboard"):
+
+        st.session_state.current_page = "Dashboard"
+        st.rerun()
 # --------------------------------------------------
 # 8. Protected application
 # --------------------------------------------------
@@ -964,12 +1154,13 @@ def main_application():
             "View processed images and quantitative results."
         )
 
-        st.button(
+        if st.button(
             "View Results",
-            use_container_width=True,
-            disabled=True
-        )
-
+            use_container_width=True
+        ):
+            st.session_state.current_page = "Results & Evaluation"
+            st.rerun()
+        
     st.divider()
     #----------------
     if st.session_state.current_page == "Image Upload":
@@ -986,6 +1177,8 @@ def main_application():
     #---------------
     elif st.session_state.current_page == "Experiments":
         experiments_page()
+    elif st.session_state.current_page == "Results & Evaluation":
+        results_page()
     #---------------
     # Logout
     if st.button("Logout"):
