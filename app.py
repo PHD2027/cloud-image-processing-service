@@ -351,6 +351,19 @@ def apply_median_filter(image, kernel_size=3):
     )
 
     return Image.fromarray(filtered_image)
+#---------------------------------------------------
+# Gaussian Filter Algorithm
+#---------------------------------------------------
+def apply_gaussian_filter(image, kernel_size=3, sigma=1.0):
+    image_array = np.array(image.convert("RGB"))
+
+    filtered_image = cv2.GaussianBlur(
+        image_array,
+        (kernel_size, kernel_size),
+        sigmaX=sigma
+    )
+
+    return Image.fromarray(filtered_image)
 
 # --------------------------------------------------
 # Gaussian Noise Generation
