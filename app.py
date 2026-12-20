@@ -501,8 +501,9 @@ def experiments_page():
             st.session_state.experiment_name = "Image affected by Gaussian Noise"
 
             st.session_state.experiment_sigma = sigma
-
+    #-----------------------
     # Mean Filter Experiment
+    #------------------------
     elif experiment_type == "Mean Filter":
 
         st.subheader("Mean Filter Parameters")
@@ -532,8 +533,9 @@ def experiments_page():
                 st.session_state.experiment_result = result
 
                 st.session_state.experiment_name = "Image processed using Mean Filter"
-
+    #---------------------------
     # Display experiment result
+    #---------------------------
     if "experiment_result" in st.session_state:
 
         st.divider()
