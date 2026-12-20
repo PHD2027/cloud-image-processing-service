@@ -667,17 +667,32 @@ def experiments_page():
     
             filtered = st.session_state.sequential_filtered_image
     
-            noisy_mse = calculate_mse(original_image, noisy)
+            # Convert all images to RGB before evaluation
+            original_rgb = original_image.convert("RGB")
+            noisy_rgb = noisy.convert("RGB")
+            filtered_rgb = filtered.convert("RGB")
+            
+            # Evaluate Noisy Image
+            noisy_mse = calculate_mse(original_rgb, noisy_rgb)
+            noisy_psnr = calculate_psnr(original_rgb, noisy_rgb)
+            noisy_ssim = calculate_ssim(original_rgb, noisy_rgb)
+            
+            # Evaluate Filtered Image
+            filtered_mse = calculate_mse(original_rgb, filtered_rgb)
+            filtered_psnr = calculate_psnr(original_rgb, filtered_rgb)
+            filtered_ssim = calculate_ssim(original_rgb, filtered_rgb)
+            
+            #noisy_mse = calculate_mse(original_image, noisy)
     
-            noisy_psnr = calculate_psnr(original_image, noisy)
+            #noisy_psnr = calculate_psnr(original_image, noisy)
     
-            noisy_ssim = calculate_ssim(original_image, noisy)
+            #noisy_ssim = calculate_ssim(original_image, noisy)
     
-            filtered_mse = calculate_mse(original_image, filtered)
+            #filtered_mse = calculate_mse(original_image, filtered)
     
-            filtered_psnr = calculate_psnr(original_image, filtered)
+            #filtered_psnr = calculate_psnr(original_image, filtered)
     
-            filtered_ssim = calculate_ssim(original_image, filtered)
+            #filtered_ssim = calculate_ssim(original_image, filtered)
     
             st.write(
                 "Comparison against the original clean image:"
