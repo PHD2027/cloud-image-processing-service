@@ -549,7 +549,7 @@ def experiments_page():
     st.divider()
     if st.button(
         "Back to Dashboard",
-        use_container_width=True
+        #use_container_width=True
     ):
         st.session_state.current_page = "Dashboard"
         st.rerun()
