@@ -559,19 +559,164 @@ def experiments_page():
     # --------------------------------------------------
     # Sequential Processing
     # --------------------------------------------------
-
+        
+   
+  
     elif experiment_mode == "Sequential Processing":
-
+    
         st.subheader("Sequential Processing")
-
-        st.info(
-            "This processing mode will allow users "
-            "to apply multiple algorithms sequentially."
-        )
-
+    
         st.write(
-            "Example: Gaussian Noise followed by Mean Filter."
+            "Apply multiple image processing algorithms "
+            "sequentially to the uploaded image."
         )
+    
+        st.divider()
+    
+        # Stage 1: Gaussian Noise
+        st.markdown("### Stage 1: Gaussian Noise")
+    
+        sigma = st.slider(
+            "Noise Standard Deviation (Sigma)",
+            min_value=5,
+            max_value=75,
+            value=25,
+            step=5,
+            key="sequential_sigma"
+        )
+    
+        # Stage 2: Mean Filter
+        st.markdown("### Stage 2: Mean Filter")
+    
+        kernel_size = st.select_slider(
+            "Mean Filter Kernel Size",
+            options=[3, 5, 7, 9, 11],
+            value=3,
+            key="sequential_kernel"
+        )
+    
+        st.divider()
+    
+        if st.button("Run Sequential Experiment"):
+    
+            # Step 1: Generate noisy image
+            noisy_image = add_gaussian_noise(
+                original_image,
+                mean=0.0,
+                sigma=float(sigma)
+            )
+    
+            # Step 2: Apply Mean Filter to noisy image
+            filtered_image = apply_mean_filter(
+                noisy_image,
+                kernel_size=kernel_size
+            )
+    
+            # Save experiment results
+            st.session_state.sequential_noisy_image = noisy_image
+    
+            st.session_state.sequential_filtered_image = filtered_image
+    
+            st.session_state.sequential_sigma = sigma
+    
+            st.session_state.sequential_kernel = kernel_size
+    
+            st.success(
+                "Sequential processing completed successfully."
+            )
+    
+        # Display results
+        if "sequential_filtered_image" in st.session_state:
+    
+            st.divider()
+    
+            st.subheader("Sequential Processing Results")
+    
+            col1, col2, col3 = st.columns(3)
+    
+            with col1:
+    
+                st.image(
+                    original_image,
+                    caption="Original Image",
+                    use_container_width=True
+                )
+    
+            with col2:
+    
+                st.image(
+                    st.session_state.sequential_noisy_image,
+                    caption="Gaussian Noise",
+                    use_container_width=True
+                )
+    
+            with col3:
+    
+                st.image(
+                    st.session_state.sequential_filtered_image,
+                    caption="Mean Filter Result",
+                    use_container_width=True
+                )
+    
+            # Image Quality Evaluation
+            st.divider()
+    
+            st.subheader("Image Quality Evaluation")
+    
+            noisy = st.session_state.sequential_noisy_image
+    
+            filtered = st.session_state.sequential_filtered_image
+    
+            noisy_mse = calculate_mse(original_image, noisy)
+    
+            noisy_psnr = calculate_psnr(original_image, noisy)
+    
+            noisy_ssim = calculate_ssim(original_image, noisy)
+    
+            filtered_mse = calculate_mse(original_image, filtered)
+    
+            filtered_psnr = calculate_psnr(original_image, filtered)
+    
+            filtered_ssim = calculate_ssim(original_image, filtered)
+    
+            st.write(
+                "Comparison against the original clean image:"
+            )
+    
+            metric_col1, metric_col2 = st.columns(2)
+    
+            with metric_col1:
+    
+                st.markdown("**Noisy Image**")
+    
+                st.metric("MSE", f"{noisy_mse:.4f}")
+    
+                st.metric("PSNR (dB)", f"{noisy_psnr:.4f}")
+    
+                st.metric("SSIM", f"{noisy_ssim:.4f}")
+    
+            with metric_col2:
+    
+                st.markdown("**Filtered Image**")
+    
+                st.metric("MSE", f"{filtered_mse:.4f}")
+    
+                st.metric("PSNR (dB)", f"{filtered_psnr:.4f}")
+    
+                st.metric("SSIM", f"{filtered_ssim:.4f}")
+
+    #elif experiment_mode == "Sequential Processing":
+
+        #st.subheader("Sequential Processing")
+
+        #st.info(
+         #   "This processing mode will allow users "
+          #  "to apply multiple algorithms sequentially."
+        #)
+
+        #st.write(
+         #   "Example: Gaussian Noise followed by Mean Filter."
+        #)
 
     # --------------------------------------------------
     # Multiple / Parallel Processing
