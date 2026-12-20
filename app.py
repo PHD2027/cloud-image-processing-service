@@ -984,7 +984,7 @@ def results_page():
                 st.image(
                     result,
                     caption=algorithm,
-                    use_container_width=True
+                    width=250
                 )
 
     st.divider()
