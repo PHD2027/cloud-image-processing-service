@@ -1048,10 +1048,7 @@ def results_page():
     st.markdown("### Mean Squared Error (MSE)")
 
     #st.bar_chart(chart_data["MSE"])
-    #st.bar_chart(
-     #   chart_data["MSE"],
-      #  height=200
-    #)
+    
     fig_mse = px.bar(
         chart_data.reset_index(),
         x="Algorithm",
@@ -1061,7 +1058,7 @@ def results_page():
     
     fig_mse.update_traces(width=0.35)
     fig_mse.update_layout(
-        height=300,
+        height=400,
         bargap=0.6
     )
 
@@ -1070,10 +1067,19 @@ def results_page():
     st.markdown("### Peak Signal-to-Noise Ratio (PSNR)")
 
     #st.bar_chart(chart_data["PSNR (dB)"])
-    st.bar_chart(
-        chart_data["PSNR (dB)"],
-        height=200
+   
+    fig_psnr = px.bar(
+        chart_data.reset_index(),
+        x="Algorithm",
+        y="PSNR (dB)",
+        title="Peak Signal-to-Noise Ratio (PSNR)"
     )
+    fig_psnr.update_traces(width=0.35)
+    fig_psnr.update_layout(
+        height=400,
+        bargap=0.6
+    )
+    st.plotly_chart(fig_psnr, use_container_width=True)
 
     st.markdown("### Structural Similarity Index (SSIM)")
 
@@ -1082,6 +1088,18 @@ def results_page():
         chart_data["SSIM"],
         height=200
     )
+    fig_ssim = px.bar(
+        chart_data.reset_index(),
+        x="Algorithm",
+        y="SSIM",
+        title="Structural Similarity Index (SSIM)"
+    )
+    fig_ssim.update_traces(width=0.35)
+    fig_ssim.update_layout(
+        height=300,
+        bargap=0.6
+    )
+    st.plotly_chart(fig_ssim, use_container_width=True)
 
     st.divider()
 
