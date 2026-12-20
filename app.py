@@ -484,7 +484,8 @@ def experiments_page():
             "Choose an algorithm:",
             [
                 "Gaussian Noise",
-                "Mean Filter"
+                "Mean Filter", 
+                "Median Filter"
             ]
         )
 
@@ -557,6 +558,42 @@ def experiments_page():
                 st.session_state.experiment_processing_time = (
                     processing_time
                 )
+        # Median Filter Parameters
+        elif algorithm == "Median Filter":
+
+            st.subheader("Median Filter Parameters")
+
+            kernel_size = st.select_slider(
+                "Kernel Size",
+                options=[3, 5, 7, 9, 11],
+                value=3,
+                key="median_kernel"
+            )
+
+            if st.button("Run Experiment"):
+
+                start_time = time.perf_counter()
+
+                result = apply_median_filter(
+                    original_image,
+                    kernel_size=kernel_size
+                )
+
+                processing_time = (
+                    time.perf_counter() - start_time
+                ) * 1000
+
+                st.session_state.experiment_result = result
+
+                st.session_state.experiment_name = (
+                    "Image processed using Median Filter"
+                )
+
+                st.session_state.experiment_kernel = kernel_size
+
+                st.session_state.experiment_processing_time = (
+                    processing_time
+                )       
 
         # --------------------------------------------------
         # Step 3: Display Results
