@@ -790,28 +790,41 @@ def experiments_page():
     if st.button("Run Multiple Processing"):
 
         results = {}
-
+        processing_times = {}
+    
         for algorithm in selected_algorithms:
-
+    
+            start_time = time.perf_counter()
+    
             if algorithm == "Gaussian Noise":
+    
                 results[algorithm] = add_gaussian_noise(
                     original_image,
                     mean=0.0,
                     sigma=float(sigma)
                 )
-
+    
             elif algorithm == "Mean Filter":
+    
                 results[algorithm] = apply_mean_filter(
                     original_image.convert("RGB"),
                     kernel_size=kernel_size
                 )
-
+    
+            processing_times[algorithm] = (
+                time.perf_counter() - start_time
+            ) * 1000
+    
         st.session_state.multiple_results = results
-
+    
+        st.session_state.multiple_processing_times = (
+            processing_times
+        )
+    
         st.success(
             "Multiple processing completed successfully."
         )
-
+   
     if "multiple_results" in st.session_state:
 
         results = st.session_state.multiple_results
