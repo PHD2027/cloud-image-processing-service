@@ -2,6 +2,7 @@ import streamlit as st
 import numpy as np
 import pandas as pd
 import cv2
+import plotly.express as px
 from skimage.metrics import structural_similarity
 from PIL import Image
 from supabase import create_client
@@ -1047,10 +1048,24 @@ def results_page():
     st.markdown("### Mean Squared Error (MSE)")
 
     #st.bar_chart(chart_data["MSE"])
-    st.bar_chart(
-        chart_data["MSE"],
-        height=200
+    #st.bar_chart(
+     #   chart_data["MSE"],
+      #  height=200
+    #)
+    fig_mse = px.bar(
+        chart_data.reset_index(),
+        x="Algorithm",
+        y="MSE",
+        title="Mean Squared Error (MSE)"
     )
+    
+    fig_mse.update_traces(width=0.35)
+    fig_mse.update_layout(
+        height=300,
+        bargap=0.6
+    )
+
+st.plotly_chart(fig_mse, use_container_width=True)
 
     st.markdown("### Peak Signal-to-Noise Ratio (PSNR)")
 
