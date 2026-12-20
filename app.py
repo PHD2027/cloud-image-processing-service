@@ -682,18 +682,7 @@ def experiments_page():
             filtered_psnr = calculate_psnr(original_rgb, filtered_rgb)
             filtered_ssim = calculate_ssim(original_rgb, filtered_rgb)
             
-            #noisy_mse = calculate_mse(original_image, noisy)
-    
-            #noisy_psnr = calculate_psnr(original_image, noisy)
-    
-            #noisy_ssim = calculate_ssim(original_image, noisy)
-    
-            #filtered_mse = calculate_mse(original_image, filtered)
-    
-            #filtered_psnr = calculate_psnr(original_image, filtered)
-    
-            #filtered_ssim = calculate_ssim(original_image, filtered)
-    
+               
             st.write(
                 "Comparison against the original clean image:"
             )
@@ -720,35 +709,155 @@ def experiments_page():
     
                 st.metric("SSIM", f"{filtered_ssim:.4f}")
 
-    #elif experiment_mode == "Sequential Processing":
-
-        #st.subheader("Sequential Processing")
-
-        #st.info(
-         #   "This processing mode will allow users "
-          #  "to apply multiple algorithms sequentially."
-        #)
-
-        #st.write(
-         #   "Example: Gaussian Noise followed by Mean Filter."
-        #)
-
+    
     # --------------------------------------------------
     # Multiple / Parallel Processing
     # --------------------------------------------------
 
     elif experiment_mode == "Multiple / Parallel Processing":
 
-        st.subheader("Multiple Algorithm Processing")
+    st.subheader("Multiple / Parallel Processing")
 
-        st.info(
-            "This processing mode will allow users "
-            "to apply and compare multiple algorithms independently."
+    st.write(
+        "Select multiple algorithms to process "
+        "the original image independently."
+    )
+
+    st.divider()
+
+    selected_algorithms = st.multiselect(
+        "Select Processing Algorithms:",
+        [
+            "Gaussian Noise",
+            "Mean Filter"
+        ],
+        default=["Gaussian Noise", "Mean Filter"],
+        key="multiple_algorithms"
+    )
+
+    sigma = st.slider(
+        "Gaussian Noise Sigma",
+        min_value=5,
+        max_value=75,
+        value=25,
+        step=5,
+        key="multiple_sigma"
+    )
+
+    kernel_size = st.select_slider(
+        "Mean Filter Kernel Size",
+        options=[3, 5, 7, 9, 11],
+        value=3,
+        key="multiple_kernel"
+    )
+
+    st.divider()
+
+    if st.button("Run Multiple Processing"):
+
+        results = {}
+
+        for algorithm in selected_algorithms:
+
+            if algorithm == "Gaussian Noise":
+                results[algorithm] = add_gaussian_noise(
+                    original_image,
+                    mean=0.0,
+                    sigma=float(sigma)
+                )
+
+            elif algorithm == "Mean Filter":
+                results[algorithm] = apply_mean_filter(
+                    original_image.convert("RGB"),
+                    kernel_size=kernel_size
+                )
+
+        st.session_state.multiple_results = results
+
+        st.success(
+            "Multiple processing completed successfully."
         )
 
-        st.write(
-            "Example: Mean Filter, Median Filter, and Wavelet Denoising."
-        )
+    if "multiple_results" in st.session_state:
+
+        results = st.session_state.multiple_results
+
+        if results:
+
+            st.divider()
+            st.subheader("Processing Results")
+
+            original_rgb = original_image.convert("RGB")
+
+            columns = st.columns(len(results) + 1)
+
+            with columns[0]:
+                st.image(
+                    original_rgb,
+                    caption="Original Image",
+                    use_container_width=True
+                )
+
+            for index, (algorithm, result) in enumerate(results.items()):
+
+                with columns[index + 1]:
+                    st.image(
+                        result,
+                        caption=algorithm,
+                        use_container_width=True
+                    )
+
+            st.divider()
+            st.subheader("Image Quality Evaluation")
+
+            evaluation_data = []
+
+            for algorithm, result in results.items():
+
+                result_rgb = result.convert("RGB")
+
+                mse = calculate_mse(
+                    original_rgb,
+                    result_rgb
+                )
+
+                psnr = calculate_psnr(
+                    original_rgb,
+                    result_rgb
+                )
+
+                ssim = calculate_ssim(
+                    original_rgb,
+                    result_rgb
+                )
+
+                evaluation_data.append({
+                    "Algorithm": algorithm,
+                    "MSE": round(mse, 4),
+                    "PSNR (dB)": round(psnr, 4),
+                    "SSIM": round(ssim, 4)
+                })
+
+            st.dataframe(
+                evaluation_data,
+                use_container_width=True,
+                hide_index=True
+            )
+
+        else:
+            st.warning("Please select at least one algorithm.")
+    #elif experiment_mode == "Multiple / Parallel Processing":
+
+        #st.subheader("Multiple Algorithm Processing")
+
+        #st.info(
+         #   "This processing mode will allow users "
+          #  "to apply and compare multiple algorithms independently."
+        #)
+
+        #st.write(
+         #   "Example: Mean Filter, Median Filter, and Wavelet Denoising."
+        #)
 
     # --------------------------------------------------
     # Back to Dashboard
