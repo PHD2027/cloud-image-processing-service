@@ -808,7 +808,7 @@ def experiments_page():
         "Select Processing Algorithms:",
         [
             "Gaussian Noise",
-            "Mean Filter"
+            "Mean Filter",
             "Median Filter"
         ],
         default=["Gaussian Noise", "Mean Filter", "Mean Filter"],
