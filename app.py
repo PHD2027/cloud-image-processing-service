@@ -730,6 +730,24 @@ def experiments_page():
             value=3,
             key="sequential_median_kernel_stage3"
         )
+        # Stage 4: Gaussian Filter
+        st.markdown("### Stage 4: Gaussian Filter")
+
+        gaussian_kernel_size = st.select_slider(
+            "Gaussian Filter Kernel Size",
+            options=[3, 5, 7, 9, 11],
+            value=3,
+            key="sequential_gaussian_kernel"
+        )
+
+        gaussian_sigma = st.slider(
+            "Gaussian Filter Sigma",
+            min_value=0.1,
+            max_value=5.0,
+            value=1.0,
+            step=0.1,
+            key="sequential_gaussian_sigma"
+        )
     
         st.divider()
     
@@ -767,6 +785,19 @@ def experiments_page():
                 time.perf_counter() - median_start
             ) * 1000
 
+            # Step 4: Gaussian Filter
+            gaussian_start = time.perf_counter()
+
+            gaussian_filtered_image = apply_gaussian_filter(
+                median_filtered_image,
+                kernel_size=gaussian_kernel_size,
+                sigma=gaussian_sigma
+            )
+
+            gaussian_time = (
+                time.perf_counter() - gaussian_start
+            ) * 1000
+            
             # Total processing time
             total_time = (
                 time.perf_counter() - total_start
@@ -778,6 +809,13 @@ def experiments_page():
             
             st.session_state.sequential_median_image = (
                 median_filtered_image
+            )
+            st.session_state.sequential_gaussian_image = (
+                gaussian_filtered_image
+            )
+
+            st.session_state.sequential_gaussian_time = (
+                gaussian_time
             )
         
             # Save processing times
@@ -798,7 +836,7 @@ def experiments_page():
     
             st.subheader("Sequential Processing Results")
     
-            col1, col2, col3, col4 = st.columns(4)
+            col1, col2, col3, col4, col5 = st.columns(5)
 
             with col1:
                 st.image(
@@ -827,6 +865,12 @@ def experiments_page():
                     caption="Median Filter (Final)",
                     use_container_width=True
                 )
+            with col5:
+                st.image(
+                    st.session_state.sequential_gaussian_image,
+                    caption="Gaussian Filter (Final)",
+                    use_container_width=True
+                )    
     
             # Image Quality Evaluation
             st.divider()
@@ -860,14 +904,31 @@ def experiments_page():
             median_mse = calculate_mse(original_rgb, median_rgb)
             median_psnr = calculate_psnr(original_rgb, median_rgb)
             median_ssim = calculate_ssim(original_rgb, median_rgb)
-            
+
+            gaussian_filtered = (
+                st.session_state.sequential_gaussian_image
+            )
+
+            gaussian_rgb = gaussian_filtered.convert("RGB")
+
+            gaussian_mse = calculate_mse(
+                original_rgb, gaussian_rgb
+            )
+
+            gaussian_psnr = calculate_psnr(
+                original_rgb, gaussian_rgb
+            )
+
+            gaussian_ssim = calculate_ssim(
+                original_rgb, gaussian_rgb
+            )
                
             st.write(
                 "Comparison against the original clean image:"
             )
     
-            metric_col1, metric_col2, metric_col3 = st.columns(3)
-
+            metric_col1, metric_col2, metric_col3, metric_col4 = st.columns(4)
+            
             with metric_col1:
                 st.markdown("**Noisy Image**")
                 st.metric("MSE", f"{noisy_mse:.4f}")
@@ -885,8 +946,12 @@ def experiments_page():
                 st.metric("MSE", f"{median_mse:.4f}")
                 st.metric("PSNR (dB)", f"{median_psnr:.4f}")
                 st.metric("SSIM", f"{median_ssim:.4f}")
+            with metric_col4:
+                st.markdown("**Gaussian Filter**")
+                st.metric("MSE", f"{gaussian_mse:.4f}")
+                st.metric("PSNR (dB)", f"{gaussian_psnr:.4f}")
+                st.metric("SSIM", f"{gaussian_ssim:.4f}")    
 
-    
     # --------------------------------------------------
     # Multiple / Parallel Processing
     # --------------------------------------------------
