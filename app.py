@@ -616,32 +616,46 @@ def experiments_page():
         st.divider()
     
         if st.button("Run Sequential Experiment"):
-    
-            # Step 1: Generate noisy image
+            # Start total processing time
+            total_start = time.perf_counter()
+            # Step 1: Gaussian Noise
+            noise_start = time.perf_counter()
             noisy_image = add_gaussian_noise(
                 original_image,
                 mean=0.0,
                 sigma=float(sigma)
             )
-    
-            # Step 2: Apply Mean Filter to noisy image
+            noise_time = (
+                time.perf_counter() - noise_start
+            ) * 1000
+            # Step 2: Mean Filter
+            filter_start = time.perf_counter()
             filtered_image = apply_mean_filter(
                 noisy_image,
                 kernel_size=kernel_size
             )
-    
+            filter_time = (
+                time.perf_counter() - filter_start
+            ) * 1000
+
+            # Total processing time
+            total_time = (
+                time.perf_counter() - total_start
+            ) * 1000
+
             # Save experiment results
             st.session_state.sequential_noisy_image = noisy_image
-    
             st.session_state.sequential_filtered_image = filtered_image
-    
-            #st.session_state.sequential_sigma = sigma
-    
-            #st.session_state.sequential_kernel = kernel_size
-    
+        
+            # Save processing times
+            st.session_state.sequential_noise_time = noise_time
+            st.session_state.sequential_filter_time = filter_time
+            st.session_state.sequential_total_time = total_time
+        
             st.success(
                 "Sequential processing completed successfully."
             )
+        
     
         # Display results
         if "sequential_filtered_image" in st.session_state:
