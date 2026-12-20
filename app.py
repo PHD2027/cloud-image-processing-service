@@ -733,21 +733,25 @@ def experiments_page():
         key="multiple_algorithms"
     )
 
-    sigma = st.slider(
-        "Gaussian Noise Sigma",
-        min_value=5,
-        max_value=75,
-        value=25,
-        step=5,
-        key="multiple_sigma"
-    )
-
-    kernel_size = st.select_slider(
-        "Mean Filter Kernel Size",
-        options=[3, 5, 7, 9, 11],
-        value=3,
-        key="multiple_kernel"
-    )
+    sigma = 25
+    kernel_size = 3
+    if "Gaussian Noise" in selected_algorithms:
+        sigma = st.slider(
+            "Gaussian Noise Sigma",
+            min_value=5,
+            max_value=75,
+            value=25,
+            step=5,
+            key="multiple_sigma"
+        )
+    if "Mean Filter" in selected_algorithms:
+        kernel_size = st.select_slider(
+            "Mean Filter Kernel Size",
+            options=[3, 5, 7, 9, 11],
+            value=3,
+            key="multiple_kernel"
+        )
+    
 
     st.divider()
 
