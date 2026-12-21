@@ -550,14 +550,27 @@ def experiments_page():
 
         st.subheader("Step 2: Select an Algorithm")
 
-        algorithm = st.selectbox(
-            "Choose an algorithm:",
-            [
+        algorithm_category = st.selectbox(
+            "Choose Algorithm Category:",
+            ["Image Denoising", "Image Enhancement"],
+            key="single_algorithm_category"
+        )
+        if algorithm_category == "Image Denoising":
+            algorithm_options = [
                 "Gaussian Noise",
-                "Mean Filter", 
+                "Mean Filter",
                 "Median Filter",
                 "Gaussian Filter"
             ]
+        else:
+            algorithm_options = [
+                "Histogram Equalization",
+                "CLAHE"
+            ]
+        algorithm = st.selectbox(
+            "Choose an algorithm:",
+            algorithm_options,
+            key="single_algorithm_selection"
         )
 
         # Gaussian Noise Parameters
