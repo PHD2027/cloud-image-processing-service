@@ -1661,24 +1661,50 @@ def algorithm_library_page():
 
     with col1:
 
-        # 1. Image Denoising
+        # 1. Image Denoising        
         with st.expander("1. Image Denoising", expanded=True):
 
             st.write(
                 "Noise removal and image restoration."
             )
 
-            st.markdown("**Available Algorithms:**")
+            st.divider()
 
-            st.success("Mean Filter")
-            st.success("Median Filter")
-            st.success("Gaussian Filter")
+            st.markdown("#### Mean Filter")
+            st.write(
+                "A spatial filtering technique that replaces "
+                "each pixel with the average value of its neighborhood."
+            )
+            st.success("Available")
 
-            st.markdown("**Noise Models:**")
-            st.info("Gaussian Noise")
+            st.markdown("#### Median Filter")
+            st.write(
+                "A nonlinear filtering technique that replaces "
+                "each pixel with the median value of its neighborhood."
+            )
+            st.success("Available")
 
-            st.markdown("**Planned Algorithms:**")
+            st.markdown("#### Gaussian Filter")
+            st.write(
+                "A smoothing filter that uses a Gaussian-weighted "
+                "kernel to reduce image noise."
+            )
+            st.success("Available")
+
+            st.divider()
+
+            st.markdown("#### Gaussian Noise")
+            st.write(
+                "A statistical noise model used to simulate "
+                "noise corruption in digital images."
+            )
+            st.info("Available - Noise Model")
+
+            st.divider()
+
+            st.markdown("**Planned Algorithms**")
             st.caption("Wiener Filter, Wavelet Denoising")
+
 
         # 2. Image Enhancement
         with st.expander("2. Image Enhancement"):
