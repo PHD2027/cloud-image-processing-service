@@ -364,6 +364,63 @@ def apply_gaussian_filter(image, kernel_size=3, sigma=1.0):
     )
 
     return Image.fromarray(filtered_image)
+    
+# --------------------------------------------------
+# Image Enhancement Algorithms
+# --------------------------------------------------
+
+def apply_histogram_equalization(image):
+
+    image_array = np.array(image.convert("RGB"))
+
+    # Convert RGB image to YCrCb color space
+    ycrcb_image = cv2.cvtColor(
+        image_array,
+        cv2.COLOR_RGB2YCrCb
+    )
+
+    # Apply histogram equalization to luminance channel
+    ycrcb_image[:, :, 0] = cv2.equalizeHist(
+        ycrcb_image[:, :, 0]
+    )
+
+    # Convert back to RGB
+    enhanced_image = cv2.cvtColor(
+        ycrcb_image,
+        cv2.COLOR_YCrCb2RGB
+    )
+
+    return Image.fromarray(enhanced_image)
+
+
+def apply_clahe(image, clip_limit=2.0, tile_grid_size=8):
+
+    image_array = np.array(image.convert("RGB"))
+
+    # Convert RGB image to LAB color space
+    lab_image = cv2.cvtColor(
+        image_array,
+        cv2.COLOR_RGB2LAB
+    )
+
+    # Create CLAHE object
+    clahe = cv2.createCLAHE(
+        clipLimit=clip_limit,
+        tileGridSize=(tile_grid_size, tile_grid_size)
+    )
+
+    # Apply CLAHE to luminance channel
+    lab_image[:, :, 0] = clahe.apply(
+        lab_image[:, :, 0]
+    )
+
+    # Convert back to RGB
+    enhanced_image = cv2.cvtColor(
+        lab_image,
+        cv2.COLOR_LAB2RGB
+    )
+
+    return Image.fromarray(enhanced_image)
 
 # --------------------------------------------------
 # Gaussian Noise Generation
