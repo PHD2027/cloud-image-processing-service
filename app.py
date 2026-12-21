@@ -759,8 +759,37 @@ def experiments_page():
 
                 st.session_state.experiment_processing_time = (
                     processing_time
-                )        
+                ) 
+        #-----------------------        
+        # Histogram Equalization
+        #------------------------
+        elif algorithm == "Histogram Equalization":
 
+            st.subheader("Histogram Equalization")
+
+            if st.button("Run Experiment"):
+
+                start_time = time.perf_counter()
+
+                result = apply_histogram_equalization(
+                    original_image
+                )
+
+                processing_time = (
+                    time.perf_counter() - start_time
+                ) * 1000
+
+                st.session_state.experiment_result = result
+
+                st.session_state.experiment_name = (
+                    "Image enhanced using Histogram Equalization"
+                )
+
+                st.session_state.experiment_processing_time = (
+                    processing_time
+                )
+
+        
         # --------------------------------------------------
         # Step 3: Display Results
         # --------------------------------------------------
