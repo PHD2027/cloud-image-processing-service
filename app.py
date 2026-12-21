@@ -788,10 +788,7 @@ def experiments_page():
                 "CLAHE"
             ],
             default=[
-                "Gaussian Noise",
-                "Mean Filter",
-                "Median Filter",
-                "Gaussian Filter"
+                "Gaussian Noise"
             ],
             key="sequential_selected_stages"
         )
@@ -803,6 +800,91 @@ def experiments_page():
         
             for index, stage in enumerate(selected_stages, start=1):
                 st.write(f"Stage {index}: {stage}")
+            
+        st.divider()
+
+        st.markdown("### Configure Algorithm Parameters")
+        
+        sequential_parameters = {}
+        
+        for stage in selected_stages:
+        
+            st.markdown(f"#### {stage}")
+        
+            if stage == "Gaussian Noise":
+        
+                sequential_parameters[stage] = st.slider(
+                    "Noise Standard Deviation (Sigma)",
+                    min_value=5,
+                    max_value=75,
+                    value=25,
+                    step=5,
+                    key="dynamic_sequential_noise_sigma"
+                )
+        
+            elif stage == "Mean Filter":
+        
+                sequential_parameters[stage] = st.select_slider(
+                    "Mean Filter Kernel Size",
+                    options=[3, 5, 7, 9, 11],
+                    value=3,
+                    key="dynamic_sequential_mean_kernel"
+                )
+        
+            elif stage == "Median Filter":
+        
+                sequential_parameters[stage] = st.select_slider(
+                    "Median Filter Kernel Size",
+                    options=[3, 5, 7, 9, 11],
+                    value=3,
+                    key="dynamic_sequential_median_kernel"
+                )
+        
+            elif stage == "Gaussian Filter":
+        
+                gaussian_kernel = st.select_slider(
+                    "Gaussian Filter Kernel Size",
+                    options=[3, 5, 7, 9, 11],
+                    value=3,
+                    key="dynamic_sequential_gaussian_kernel"
+                )
+        
+                gaussian_sigma = st.slider(
+                    "Gaussian Filter Sigma",
+                    min_value=0.1,
+                    max_value=5.0,
+                    value=1.0,
+                    step=0.1,
+                    key="dynamic_sequential_gaussian_sigma"
+                )
+        
+                sequential_parameters[stage] = {
+                    "kernel_size": gaussian_kernel,
+                    "sigma": gaussian_sigma
+                }
+        
+            elif stage == "CLAHE":
+        
+                clip_limit = st.slider(
+                    "CLAHE Clip Limit",
+                    min_value=1.0,
+                    max_value=5.0,
+                    value=2.0,
+                    step=0.5,
+                    key="dynamic_sequential_clahe_clip"
+                )
+        
+                tile_size = st.select_slider(
+                    "CLAHE Tile Grid Size",
+                    options=[4, 6, 8, 10, 12],
+                    value=8,
+                    key="dynamic_sequential_clahe_tile"
+                )
+        
+                sequential_parameters[stage] = {
+                    "clip_limit": clip_limit,
+                    "tile_grid_size": tile_size
+                }
     
         st.divider()
     
