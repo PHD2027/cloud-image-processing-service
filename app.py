@@ -1030,204 +1030,195 @@ def experiments_page():
             "the original image independently."
         )
 
-    st.divider()
-
-    selected_algorithms = st.multiselect(
-        "Select Processing Algorithms:",
-        [
-            "Gaussian Noise",
-            "Mean Filter",
-            "Median Filter",
-            "Gaussian Filter"
-        ],
-        default=["Gaussian Noise"],
-        key="multiple_algorithms_v2"
-    )
-
-    sigma = 25
-    kernel_size = 3
-    if "Gaussian Noise" in selected_algorithms:
-        sigma = st.slider(
-            "Gaussian Noise Sigma",
-            min_value=5,
-            max_value=75,
-            value=25,
-            step=5,
-            key="multiple_sigma"
-        )
-    if "Mean Filter" in selected_algorithms:
-        kernel_size = st.select_slider(
-            "Mean Filter Kernel Size",
-            options=[3, 5, 7, 9, 11],
-            value=3,
-            key="multiple_kernel"
-        )
-    # Stage 3: Median Filter
-    st.markdown("### Stage 3: Median Filter")
-
-    median_kernel_size = st.select_slider(
-        "Median Filter Kernel Size",
-        options=[3, 5, 7, 9, 11],
-        value=3,
-        key="sequential_median_kernel"
-    )
-    median_kernel_size = 3
-
-    if "Median Filter" in selected_algorithms:
-        median_kernel_size = st.select_slider(
-            "Median Filter Kernel Size",
-            options=[3, 5, 7, 9, 11],
-            value=3,
-            key="multiple_median_kernel"
+        st.divider()
+    
+        selected_algorithms = st.multiselect(
+            "Select Processing Algorithms:",
+            [
+                "Gaussian Noise",
+                "Mean Filter",
+                "Median Filter",
+                "Gaussian Filter"
+            ],
+            default=["Gaussian Noise"],
+            key="multiple_algorithms_v2"
         )
     
-    gaussian_kernel_size = 3
-    gaussian_sigma = 1.0
-
-    if "Gaussian Filter" in selected_algorithms:
-
-        st.markdown("### Gaussian Filter Parameters")
-
-        gaussian_kernel_size = st.select_slider(
-            "Gaussian Filter Kernel Size",
-            options=[3, 5, 7, 9, 11],
-            value=3,
-            key="multiple_gaussian_kernel"
-        )
-
-        gaussian_sigma = st.slider(
-            "Gaussian Filter Sigma",
-            min_value=0.1,
-            max_value=5.0,
-            value=1.0,
-            step=0.1,
-            key="multiple_gaussian_sigma"
-        )   
-
-    st.divider()
-
-    if st.button("Run Multiple Processing"):
-        if not selected_algorithms:
-            st.warning(
-                "Please select at least one processing algorithm."
+        sigma = 25
+        kernel_size = 3
+        if "Gaussian Noise" in selected_algorithms:
+            sigma = st.slider(
+                "Gaussian Noise Sigma",
+                min_value=5,
+                max_value=75,
+                value=25,
+                step=5,
+                key="multiple_sigma"
             )
-        else:
-
-            results = {}
-            processing_times = {}
-        
-            for algorithm in selected_algorithms:
-        
-                start_time = time.perf_counter()
-        
-                if algorithm == "Gaussian Noise":
-        
-                    results[algorithm] = add_gaussian_noise(
-                        original_image,
-                        mean=0.0,
-                        sigma=float(sigma)
-                    )
-        
-                elif algorithm == "Mean Filter":
-        
-                    results[algorithm] = apply_mean_filter(
-                        original_image.convert("RGB"),
-                        kernel_size=kernel_size
-                    )
-                elif algorithm == "Median Filter":
+        if "Mean Filter" in selected_algorithms:
+            kernel_size = st.select_slider(
+                "Mean Filter Kernel Size",
+                options=[3, 5, 7, 9, 11],
+                value=3,
+                key="multiple_kernel"
+            )
+     
     
-                    results[algorithm] = apply_median_filter(
-                        original_image.convert("RGB"),
-                        kernel_size=median_kernel_size
-                    ) 
-                elif algorithm == "Gaussian Filter":
-                    results[algorithm] = apply_gaussian_filter(
-                        original_image.convert("RGB"),
-                        kernel_size=gaussian_kernel_size,
-                        sigma=gaussian_sigma
-                    )    
-                processing_times[algorithm] = (
-                    time.perf_counter() - start_time
-                ) * 1000
-        
-            st.session_state.multiple_results = results
-        
-            st.session_state.multiple_processing_times = (
-                processing_times
+        if "Median Filter" in selected_algorithms:
+            median_kernel_size = st.select_slider(
+                "Median Filter Kernel Size",
+                options=[3, 5, 7, 9, 11],
+                value=3,
+                key="multiple_median_kernel"
             )
         
-            st.success(
-                "Multiple processing completed successfully."
+        gaussian_kernel_size = 3
+        gaussian_sigma = 1.0
+    
+        if "Gaussian Filter" in selected_algorithms:
+    
+            st.markdown("### Gaussian Filter Parameters")
+    
+            gaussian_kernel_size = st.select_slider(
+                "Gaussian Filter Kernel Size",
+                options=[3, 5, 7, 9, 11],
+                value=3,
+                key="multiple_gaussian_kernel"
             )
-   
-    if "multiple_results" in st.session_state:
-
-        results = st.session_state.multiple_results
-
-        if results:
-
-            st.divider()
-            st.subheader("Processing Results")
-
-            original_rgb = original_image.convert("RGB")
-
-            columns = st.columns(len(results) + 1)
-
-            with columns[0]:
-                st.image(
-                    original_rgb,
-                    caption="Original Image",
-                    use_container_width=True
+    
+            gaussian_sigma = st.slider(
+                "Gaussian Filter Sigma",
+                min_value=0.1,
+                max_value=5.0,
+                value=1.0,
+                step=0.1,
+                key="multiple_gaussian_sigma"
+            )   
+    
+        st.divider()
+    
+        if st.button("Run Multiple Processing"):
+            if not selected_algorithms:
+                st.warning(
+                    "Please select at least one processing algorithm."
                 )
-
-            for index, (algorithm, result) in enumerate(results.items()):
-
-                with columns[index + 1]:
+            else:
+    
+                results = {}
+                processing_times = {}
+            
+                for algorithm in selected_algorithms:
+            
+                    start_time = time.perf_counter()
+            
+                    if algorithm == "Gaussian Noise":
+            
+                        results[algorithm] = add_gaussian_noise(
+                            original_image,
+                            mean=0.0,
+                            sigma=float(sigma)
+                        )
+            
+                    elif algorithm == "Mean Filter":
+            
+                        results[algorithm] = apply_mean_filter(
+                            original_image.convert("RGB"),
+                            kernel_size=kernel_size
+                        )
+                    elif algorithm == "Median Filter":
+        
+                        results[algorithm] = apply_median_filter(
+                            original_image.convert("RGB"),
+                            kernel_size=median_kernel_size
+                        ) 
+                    elif algorithm == "Gaussian Filter":
+                        results[algorithm] = apply_gaussian_filter(
+                            original_image.convert("RGB"),
+                            kernel_size=gaussian_kernel_size,
+                            sigma=gaussian_sigma
+                        )    
+                    processing_times[algorithm] = (
+                        time.perf_counter() - start_time
+                    ) * 1000
+            
+                st.session_state.multiple_results = results
+            
+                st.session_state.multiple_processing_times = (
+                    processing_times
+                )
+            
+                st.success(
+                    "Multiple processing completed successfully."
+                )
+       
+        if "multiple_results" in st.session_state:
+    
+            results = st.session_state.multiple_results
+    
+            if results:
+    
+                st.divider()
+                st.subheader("Processing Results")
+    
+                original_rgb = original_image.convert("RGB")
+    
+                columns = st.columns(len(results) + 1)
+    
+                with columns[0]:
                     st.image(
-                        result,
-                        caption=algorithm,
+                        original_rgb,
+                        caption="Original Image",
                         use_container_width=True
                     )
-
-            st.divider()
-            st.subheader("Image Quality Evaluation")
-
-            evaluation_data = []
-
-            for algorithm, result in results.items():
-
-                result_rgb = result.convert("RGB")
-
-                mse = calculate_mse(
-                    original_rgb,
-                    result_rgb
+    
+                for index, (algorithm, result) in enumerate(results.items()):
+    
+                    with columns[index + 1]:
+                        st.image(
+                            result,
+                            caption=algorithm,
+                            use_container_width=True
+                        )
+    
+                st.divider()
+                st.subheader("Image Quality Evaluation")
+    
+                evaluation_data = []
+    
+                for algorithm, result in results.items():
+    
+                    result_rgb = result.convert("RGB")
+    
+                    mse = calculate_mse(
+                        original_rgb,
+                        result_rgb
+                    )
+    
+                    psnr = calculate_psnr(
+                        original_rgb,
+                        result_rgb
+                    )
+    
+                    ssim = calculate_ssim(
+                        original_rgb,
+                        result_rgb
+                    )
+    
+                    evaluation_data.append({
+                        "Algorithm": algorithm,
+                        "MSE": round(mse, 4),
+                        "PSNR (dB)": round(psnr, 4),
+                        "SSIM": round(ssim, 4)
+                    })
+    
+                st.dataframe(
+                    evaluation_data,
+                    use_container_width=True,
+                    hide_index=True
                 )
-
-                psnr = calculate_psnr(
-                    original_rgb,
-                    result_rgb
-                )
-
-                ssim = calculate_ssim(
-                    original_rgb,
-                    result_rgb
-                )
-
-                evaluation_data.append({
-                    "Algorithm": algorithm,
-                    "MSE": round(mse, 4),
-                    "PSNR (dB)": round(psnr, 4),
-                    "SSIM": round(ssim, 4)
-                })
-
-            st.dataframe(
-                evaluation_data,
-                use_container_width=True,
-                hide_index=True
-            )
-
-        else:
-            st.warning("Please select at least one algorithm.")
+    
+            else:
+                st.warning("Please select at least one algorithm.")
     
 
     # --------------------------------------------------
