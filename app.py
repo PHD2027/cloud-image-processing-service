@@ -1640,17 +1640,17 @@ def image_upload_page():
         )
 
 #------------
+
 # --------------------------------------------------
 # Algorithm Library Page
 # --------------------------------------------------
-
 def algorithm_library_page():
 
     st.header("Algorithm Library")
 
     st.write(
-        "Explore and apply digital image processing "
-        "algorithms to your uploaded images."
+        "Explore digital image processing algorithms "
+        "available in the platform."
     )
 
     st.divider()
@@ -1660,207 +1660,116 @@ def algorithm_library_page():
     col1, col2 = st.columns(2)
 
     with col1:
-        st.markdown("### 1. Image Denoising")
-        st.write("Noise removal and image restoration.")
 
-        st.markdown("### 2. Image Enhancement")
-        st.write("Improve image contrast and visual quality.")
-
-        st.markdown("### 3. Edge Detection")
-        st.write("Identify boundaries and image structures.")
-
-        st.markdown("### 4. Image Segmentation")
-        st.write("Partition images into meaningful regions.")
-
-    with col2:
-        st.markdown("### 5. Morphological Operations")
-        st.write("Analyze and process image shapes.")
-
-        st.markdown("### 6. Transform Methods")
-        st.write("Frequency and mathematical transforms.")
-
-        st.markdown("### 7. Image Compression")
-        st.write("Reduce image storage requirements.")
-
-    st.divider()
-    #-----------------------
-    #إضافة واجهة تشغيل Mean Filter
-    #---------------------------
-    
-    # --------------------------------------------------
-    # Gaussian Noise and Mean Filter Experiment
-    # --------------------------------------------------
-
-    st.subheader("Image Denoising Experiment")
-
-    st.markdown("### Step 1: Gaussian Noise Generation")
-
-    if "uploaded_image" not in st.session_state:
-
-        st.warning(
-            "Please upload an image first from the Image Upload page."
-        )
-
-    else:
-
-        st.write(
-            "Select the Gaussian noise level and generate "
-            "a noisy version of the original image."
-        )
-
-        noise_sigma = st.slider(
-            "Gaussian Noise Standard Deviation (Sigma)",
-            min_value=5,
-            max_value=75,
-            value=25,
-            step=5
-        )
-
-        if st.button("Generate Gaussian Noise"):
-
-            st.session_state.noisy_image = add_gaussian_noise(
-                st.session_state.uploaded_image,
-                mean=0.0,
-                sigma=float(noise_sigma)
-            )
-
-            st.session_state.noise_sigma = noise_sigma
-
-            if "filtered_image" in st.session_state:
-                del st.session_state.filtered_image
-
-            st.success("Gaussian noise generated successfully.")
-
-        st.divider()
-
-        # --------------------------------------------------
-        # Step 2: Mean Filter
-        # --------------------------------------------------
-
-        st.markdown("### Step 2: Apply Mean Filter")
-
-        if "noisy_image" in st.session_state:
-
-            kernel_size = st.select_slider(
-                "Select Mean Filter Kernel Size",
-                options=[3, 5, 7, 9, 11],
-                value=3
-            )
-
-            if st.button("Apply Mean Filter"):
-
-                st.session_state.filtered_image = apply_mean_filter(
-                    st.session_state.noisy_image,
-                    kernel_size
-                )
-
-                st.success("Mean Filter applied successfully.")
-
-        else:
-
-            st.info("Generate Gaussian noise before applying Mean Filter.")
-
-        st.divider()
-
-        # --------------------------------------------------
-        # Step 3: Display Three Images
-        # --------------------------------------------------
-
-        st.markdown("### Step 3: Experimental Results")
-
-        if "noisy_image" in st.session_state:
-
-            col1, col2, col3 = st.columns(3)
-
-            with col1:
-                st.markdown("**Original Image**")
-                st.image(
-                    st.session_state.uploaded_image,
-                    use_container_width=True
-                )
-
-            with col2:
-                st.markdown("**Noisy Image**")
-                st.image(
-                    st.session_state.noisy_image,
-                    use_container_width=True
-                )
-
-            with col3:
-
-                st.markdown("**Filtered Image**")
-
-                if "filtered_image" in st.session_state:
-
-                    st.image(
-                        st.session_state.filtered_image,
-                        use_container_width=True
-                    )
-
-                else:
-
-                    st.info("Apply Mean Filter to display the result.")
-
-        #----
-        
-        # --------------------------------------------------
-        # Step 4: Image Quality Evaluation
-        # --------------------------------------------------
-
-        if (
-            "noisy_image" in st.session_state
-            and "filtered_image" in st.session_state
-        ):
-
-            st.divider()
-
-            st.subheader("Image Quality Evaluation")
-
-            original = st.session_state.uploaded_image
-            noisy = st.session_state.noisy_image
-            filtered = st.session_state.filtered_image
-
-            # Noisy Image Evaluation
-
-            noisy_mse = calculate_mse(original, noisy)
-            noisy_psnr = calculate_psnr(original, noisy)
-            noisy_ssim = calculate_ssim(original, noisy)
-
-            # Filtered Image Evaluation
-
-            filtered_mse = calculate_mse(original, filtered)
-            filtered_psnr = calculate_psnr(original, filtered)
-            filtered_ssim = calculate_ssim(original, filtered)
+        # 1. Image Denoising
+        with st.expander("1. Image Denoising", expanded=True):
 
             st.write(
-                "Comparison against the original clean image:"
+                "Noise removal and image restoration."
             )
 
-            metric_col1, metric_col2 = st.columns(2)
+            st.markdown("**Available Algorithms:**")
 
-            with metric_col1:
+            st.success("Mean Filter")
+            st.success("Median Filter")
+            st.success("Gaussian Filter")
 
-                st.markdown("**Noisy Image**")
+            st.markdown("**Noise Models:**")
+            st.info("Gaussian Noise")
 
-                st.metric("MSE", f"{noisy_mse:.4f}")
-                st.metric("PSNR (dB)", f"{noisy_psnr:.4f}")
-                st.metric("SSIM", f"{noisy_ssim:.4f}")
+            st.markdown("**Planned Algorithms:**")
+            st.caption("Wiener Filter, Wavelet Denoising")
 
-            with metric_col2:
+        # 2. Image Enhancement
+        with st.expander("2. Image Enhancement"):
 
-                st.markdown("**Filtered Image**")
+            st.write(
+                "Improve image contrast, brightness, "
+                "and visual quality."
+            )
 
-                st.metric("MSE", f"{filtered_mse:.4f}")
-                st.metric("PSNR (dB)", f"{filtered_psnr:.4f}")
-                st.metric("SSIM", f"{filtered_ssim:.4f}")
+            st.caption(
+                "Planned: Histogram Equalization, "
+                "CLAHE, Gamma Correction"
+            )
 
-       
- 
-#-------------------------------------    
+        # 3. Edge Detection
+        with st.expander("3. Edge Detection"):
+
+            st.write(
+                "Identify boundaries and image structures."
+            )
+
+            st.caption(
+                "Planned: Sobel, Prewitt, Canny, Laplacian"
+            )
+
+        # 4. Image Segmentation
+        with st.expander("4. Image Segmentation"):
+
+            st.write(
+                "Partition images into meaningful regions."
+            )
+
+            st.caption(
+                "Planned: Thresholding, Otsu, K-means"
+            )
+
+    with col2:
+
+        # 5. Morphological Operations
+        with st.expander("5. Morphological Operations"):
+
+            st.write(
+                "Analyze and process image shapes."
+            )
+
+            st.caption(
+                "Planned: Erosion, Dilation, "
+                "Opening, Closing"
+            )
+
+        # 6. Transform Methods
+        with st.expander("6. Transform Methods"):
+
+            st.write(
+                "Frequency-domain and mathematical transforms."
+            )
+
+            st.caption(
+                "Planned: DFT, DCT, DWT, "
+                "Walsh-Hadamard Transform"
+            )
+
+        # 7. Image Compression
+        with st.expander("7. Image Compression"):
+
+            st.write(
+                "Reduce image storage requirements "
+                "while evaluating image quality."
+            )
+
+            st.caption(
+                "Planned: JPEG, DCT-based Compression, "
+                "SVD Compression"
+            )
+
+    st.divider()
+
+    st.subheader("Algorithm Availability")
+
+    st.success("Available: Implemented and tested algorithms.")
+
+    st.warning("In Development: Algorithms currently being developed.")
+
+    st.info("Planned: Algorithms intended for future implementation.")
+
+    st.divider()
+
     if st.button("Back to Dashboard"):
         st.session_state.current_page = "Dashboard"
         st.rerun()
-#-----------------------------------
+
 
 # --------------------------------------------------
 # 9. Main application controller
