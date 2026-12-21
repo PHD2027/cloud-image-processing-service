@@ -539,6 +539,42 @@ def experiments_page():
             "Multiple / Parallel Processing"
         ]
     )
+    #----------------------------
+    #مسح نتائج ال mode السابق لنفس الصورة
+    #-----------------------------
+    
+    # Clear previous experiment results when mode changes
+    previous_mode = st.session_state.get("previous_experiment_mode")
+
+    if previous_mode != experiment_mode:
+
+        result_keys = [
+            "experiment_result",
+            "experiment_name",
+            "experiment_processing_time",
+
+            "sequential_stage_results",
+            "sequential_final_image",
+            "sequential_total_time",
+
+            "sequential_noisy_image",
+            "sequential_filtered_image",
+            "sequential_median_image",
+            "sequential_gaussian_image",
+
+            "sequential_noise_time",
+            "sequential_filter_time",
+            "sequential_median_time",
+            "sequential_gaussian_time",
+
+            "multiple_results",
+            "multiple_processing_times"
+        ]
+
+        for key in result_keys:
+            st.session_state.pop(key, None)
+
+        st.session_state.previous_experiment_mode = experiment_mode
 
     st.divider()
 
