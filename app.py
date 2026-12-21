@@ -1221,7 +1221,7 @@ def results_page():
             st.session_state.sequential_noisy_image
         ))
 
-        if "sequential_filtered_image" in st.session_state:
+    if "sequential_filtered_image" in st.session_state:
 
         processed_results.append((
             "Sequential: Mean Filter",
