@@ -1271,34 +1271,16 @@ def results_page():
             st.session_state.experiment_result
         ))
 
+    
     # 2. Sequential Processing Results
-    if "sequential_noisy_image" in st.session_state:
+    if "sequential_stage_results" in st.session_state:
 
-        processed_results.append((
-            "Sequential: Gaussian Noise",
-            st.session_state.sequential_noisy_image
-        ))
+        for stage_result in st.session_state.sequential_stage_results:
 
-    if "sequential_filtered_image" in st.session_state:
-
-        processed_results.append((
-            "Sequential: Mean Filter",
-            st.session_state.sequential_filtered_image
-        ))
-
-    if "sequential_median_image" in st.session_state:
-
-        processed_results.append((
-            "Sequential: Median Filter",
-            st.session_state.sequential_median_image
-        ))
-
-    if "sequential_gaussian_image" in st.session_state:
-
-        processed_results.append((
-            "Sequential: Gaussian Filter",
-            st.session_state.sequential_gaussian_image
-        ))
+            processed_results.append((
+                "Sequential: " + stage_result["algorithm"],
+                stage_result["image"]
+            ))
 
     # 3. Multiple Processing Results
     if "multiple_results" in st.session_state:
