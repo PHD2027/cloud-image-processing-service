@@ -1221,11 +1221,25 @@ def results_page():
             st.session_state.sequential_noisy_image
         ))
 
-    if "sequential_filtered_image" in st.session_state:
+        if "sequential_filtered_image" in st.session_state:
 
         processed_results.append((
             "Sequential: Mean Filter",
             st.session_state.sequential_filtered_image
+        ))
+
+    if "sequential_median_image" in st.session_state:
+
+        processed_results.append((
+            "Sequential: Median Filter",
+            st.session_state.sequential_median_image
+        ))
+
+    if "sequential_gaussian_image" in st.session_state:
+
+        processed_results.append((
+            "Sequential: Gaussian Filter",
+            st.session_state.sequential_gaussian_image
         ))
 
     # 3. Multiple Processing Results
@@ -1301,6 +1315,15 @@ def results_page():
         elif algorithm == "Sequential: Mean Filter":
             processing_time = st.session_state.get(
                 "sequential_filter_time"
+            )
+        elif algorithm == "Sequential: Median Filter":
+            processing_time = st.session_state.get(
+                "sequential_median_time"
+            )
+
+        elif algorithm == "Sequential: Gaussian Filter":
+            processing_time = st.session_state.get(
+                "sequential_gaussian_time"
             )
     
         elif algorithm.startswith("Multiple: "):
