@@ -1626,9 +1626,49 @@ def image_upload_page():
         accept_multiple_files=False
     )
 
+    
     if uploaded_file is not None:
 
+        # Read uploaded file content
+        uploaded_file_bytes = uploaded_file.getvalue()
+
+        # Check whether this is a new image
+        if uploaded_file_bytes != st.session_state.get(
+            "uploaded_image_bytes"
+        ):
+
+            # Clear previous experiment results
+            old_result_keys = [
+                "experiment_result",
+                "experiment_name",
+                "experiment_processing_time",
+
+                "sequential_stage_results",
+                "sequential_final_image",
+                "sequential_total_time",
+
+                "sequential_noisy_image",
+                "sequential_filtered_image",
+                "sequential_median_image",
+                "sequential_gaussian_image",
+
+                "sequential_noise_time",
+                "sequential_filter_time",
+                "sequential_median_time",
+                "sequential_gaussian_time",
+
+                "multiple_results",
+                "multiple_processing_times"
+            ]
+
+            for key in old_result_keys:
+                st.session_state.pop(key, None)
+
+            # Store the new image identifier
+            st.session_state.uploaded_image_bytes = uploaded_file_bytes
+
         image = Image.open(uploaded_file)
+
 
         image_array = np.array(image)
 
