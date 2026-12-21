@@ -1347,24 +1347,18 @@ def results_page():
                 "experiment_processing_time"
             )
     
-        elif algorithm == "Sequential: Gaussian Noise":
-            processing_time = st.session_state.get(
-                "sequential_noise_time"
-            )
-    
-        elif algorithm == "Sequential: Mean Filter":
-            processing_time = st.session_state.get(
-                "sequential_filter_time"
-            )
-        elif algorithm == "Sequential: Median Filter":
-            processing_time = st.session_state.get(
-                "sequential_median_time"
-            )
+        
+        elif algorithm.startswith("Sequential: "):
 
-        elif algorithm == "Sequential: Gaussian Filter":
-            processing_time = st.session_state.get(
-                "sequential_gaussian_time"
-            )
+            stage_name = algorithm.replace("Sequential: ", "")
+
+            for stage_result in st.session_state.get(
+                "sequential_stage_results", []
+            ):
+                if stage_result["algorithm"] == stage_name:
+                    processing_time = stage_result["processing_time"]
+                    break
+
     
         elif algorithm.startswith("Multiple: "):
             original_algorithm = algorithm.replace("Multiple: ", "")
