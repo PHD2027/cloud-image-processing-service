@@ -886,8 +886,137 @@ def experiments_page():
                     "tile_grid_size": tile_size
                 }
     
-        st.divider()
+        ##st.divider()
     
+        st.divider()
+
+        if st.button(
+            "Run Sequential Experiment",
+            disabled=not selected_stages
+        ):
+
+            current_image = original_image
+
+            stage_results = []
+
+            total_start = time.perf_counter()
+
+            for stage in selected_stages:
+
+                stage_start = time.perf_counter()
+
+                # Gaussian Noise
+                if stage == "Gaussian Noise":
+
+                    current_image = add_gaussian_noise(
+                        current_image,
+                        mean=0.0,
+                        sigma=float(sequential_parameters[stage])
+                    )
+
+                # Mean Filter
+                elif stage == "Mean Filter":
+
+                    current_image = apply_mean_filter(
+                        current_image,
+                        kernel_size=sequential_parameters[stage]
+                    )
+
+                # Median Filter
+                elif stage == "Median Filter":
+
+                    current_image = apply_median_filter(
+                        current_image,
+                        kernel_size=sequential_parameters[stage]
+                    )
+
+                # Gaussian Filter
+                elif stage == "Gaussian Filter":
+
+                    current_image = apply_gaussian_filter(
+                        current_image,
+                        kernel_size=sequential_parameters[stage]["kernel_size"],
+                        sigma=sequential_parameters[stage]["sigma"]
+                    )
+
+                # Histogram Equalization
+                elif stage == "Histogram Equalization":
+
+                    current_image = apply_histogram_equalization(
+                        current_image
+                    )
+
+                # CLAHE
+                elif stage == "CLAHE":
+
+                    current_image = apply_clahe(
+                        current_image,
+                        clip_limit=sequential_parameters[stage]["clip_limit"],
+                        tile_grid_size=sequential_parameters[stage]["tile_grid_size"]
+                    )
+
+                stage_time = (
+                    time.perf_counter() - stage_start
+                ) * 1000
+
+                stage_results.append({
+                    "algorithm": stage,
+                    "image": current_image.copy(),
+                    "processing_time": stage_time
+                })
+
+            total_time = (
+                time.perf_counter() - total_start
+            ) * 1000
+
+            # Save sequential results
+            st.session_state.sequential_stage_results = stage_results
+
+            st.session_state.sequential_final_image = current_image
+
+            st.session_state.sequential_total_time = total_time
+
+            st.success(
+                "Sequential processing completed successfully."
+            )
+
+        # Display Sequential Results
+        if "sequential_stage_results" in st.session_state:
+
+            st.divider()
+
+            st.subheader("Sequential Processing Results")
+
+            st.metric(
+                "Total Processing Time (ms)",
+                f"{st.session_state.sequential_total_time:.3f}"
+            )
+
+            result_columns = st.columns(3)
+
+            with result_columns[0]:
+                st.image(
+                    original_image,
+                    caption="Original Image",
+                    use_container_width=True
+                )
+
+            for index, result in enumerate(
+                st.session_state.sequential_stage_results
+            ):
+
+                with result_columns[(index + 1) % 3]:
+
+                    st.image(
+                        result["image"],
+                        caption=f'Stage {index + 1}: {result["algorithm"]}',
+                        use_container_width=True
+                    )
+
+                    st.caption(
+                        f'Processing Time: {result["processing_time"]:.3f} ms'
+                    )
+
         
 
     # --------------------------------------------------
