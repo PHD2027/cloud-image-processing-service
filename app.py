@@ -770,54 +770,39 @@ def experiments_page():
     
         st.divider()
     
-        # Stage 1: Gaussian Noise
-        st.markdown("### Stage 1: Gaussian Noise")
-    
-        sigma = st.slider(
-            "Noise Standard Deviation (Sigma)",
-            min_value=5,
-            max_value=75,
-            value=25,
-            step=5,
-            key="sequential_sigma"
-        )
-    
-        # Stage 2: Mean Filter
-        st.markdown("### Stage 2: Mean Filter")
-    
-        kernel_size = st.select_slider(
-            "Mean Filter Kernel Size",
-            options=[3, 5, 7, 9, 11],
-            value=3,
-            key="sequential_kernel"
-        )
-        # Stage 3: Median Filter
-        st.markdown("### Stage 3: Median Filter")
-
-        median_kernel_size = st.select_slider(
-            "Median Filter Kernel Size",
-            options=[3, 5, 7, 9, 11],
-            value=3,
-            key="sequential_median_kernel_stage3"
-        )
-        # Stage 4: Gaussian Filter
-        st.markdown("### Stage 4: Gaussian Filter")
-
-        gaussian_kernel_size = st.select_slider(
-            "Gaussian Filter Kernel Size",
-            options=[3, 5, 7, 9, 11],
-            value=3,
-            key="sequential_gaussian_kernel"
+        # Select Sequential Algorithms
+        st.markdown("### Select Processing Stages")
+        st.write(
+            "Select the algorithms you want to apply "
+            "and arrange them in the desired execution order."
         )
 
-        gaussian_sigma = st.slider(
-            "Gaussian Filter Sigma",
-            min_value=0.1,
-            max_value=5.0,
-            value=1.0,
-            step=0.1,
-            key="sequential_gaussian_sigma"
+        selected_stages = st.multiselect(
+            "Choose Processing Algorithms:",
+            [
+                "Gaussian Noise",
+                "Mean Filter",
+                "Median Filter",
+                "Gaussian Filter",
+                "Histogram Equalization",
+                "CLAHE"
+            ],
+            default=[
+                "Gaussian Noise",
+                "Mean Filter",
+                "Median Filter",
+                "Gaussian Filter"
+            ],
+            key="sequential_selected_stages"
         )
+        
+        if not selected_stages:
+            st.info("Please select at least one processing algorithm.")
+        else:
+            st.markdown("### Selected Processing Order")
+        
+            for index, stage in enumerate(selected_stages, start=1):
+                st.write(f"Stage {index}: {stage}")
     
         st.divider()
     
