@@ -1911,6 +1911,80 @@ def results_page():
             index=False
         )
 
+    # --------------------------------------------------
+    # Format Excel Worksheets
+    # --------------------------------------------------
+
+    from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+
+    for worksheet in writer.sheets.values():
+
+        # Format Header Row
+        for cell in worksheet[1]:
+
+            cell.font = Font(
+                bold=True,
+                color="FFFFFF",
+                size=11
+            )
+
+            cell.fill = PatternFill(
+                start_color="1F4E78",
+                end_color="1F4E78",
+                fill_type="solid"
+            )
+
+            cell.alignment = Alignment(
+                horizontal="center",
+                vertical="center"
+            )
+
+        # Adjust Column Width
+        for column_cells in worksheet.columns:
+
+            max_length = 0
+
+            column_letter = column_cells[0].column_letter
+
+            for cell in column_cells:
+
+                if cell.value is not None:
+
+                    max_length = max(
+                        max_length,
+                        len(str(cell.value))
+                    )
+
+            worksheet.column_dimensions[
+                column_letter
+            ].width = max_length + 4
+
+        # Freeze Header Row
+        worksheet.freeze_panes = "A2"
+
+        # Enable Auto Filter
+        worksheet.auto_filter.ref = worksheet.dimensions
+
+        # Add Cell Borders
+        thin_border = Border(
+            left=Side(style="thin", color="D9E2F3"),
+            right=Side(style="thin", color="D9E2F3"),
+            top=Side(style="thin", color="D9E2F3"),
+            bottom=Side(style="thin", color="D9E2F3")
+        )
+
+        for row in worksheet.iter_rows():
+
+            for cell in row:
+
+                cell.border = thin_border
+
+                if cell.row > 1:
+
+                    cell.alignment = Alignment(
+                        horizontal="center",
+                        vertical="center"
+                    )
     excel_data = excel_buffer.getvalue()
 
     st.download_button(
