@@ -500,13 +500,15 @@ def apply_dct(image):
     dct_coefficients = cv2.dct(
         gray_image
     )
-    #*******************
-    print("DCT Minimum:", np.min(dct_coefficients))
-    print("DCT Maximum:", np.max(dct_coefficients))
-    print("DCT Mean:", np.mean(dct_coefficients))
-    print("DC Coefficient:", dct_coefficients[0, 0])
-    #*******************
-    
+
+    # Calculate DCT coefficient statistics
+    print_values = {
+        "DCT Minimum": float(np.min(dct_coefficients)),
+        "DCT Maximum": float(np.max(dct_coefficients)),
+        "DCT Mean": float(np.mean(dct_coefficients)),
+        "DC Coefficient": float(dct_coefficients[0, 0])
+    }
+      
 
     # Prepare DCT coefficients for visualization
     magnitude = np.log1p(
@@ -538,7 +540,8 @@ def apply_dct(image):
 
     return (
         Image.fromarray(coefficient_image),
-        Image.fromarray(reconstructed)
+        Image.fromarray(reconstructed),
+        print_values
     )
 # --------------------------------------------------
 # Gaussian Noise Generation
@@ -1061,9 +1064,10 @@ def experiments_page():
 
                 start_time = time.perf_counter()
 
-                coefficient_image, reconstructed = apply_dct(
+                coefficient_image, reconstructed, dct_statistics = apply_dct(
                     original_image
                 )
+                st.session_state.dct_statistics = dct_statistics
 
                 processing_time = (
                     time.perf_counter() - start_time
@@ -1142,6 +1146,10 @@ def experiments_page():
                 st.write(
                     "Visualization of the frequency coefficients "
                     "obtained from the Discrete Cosine Transform."
+                )
+                st.write(
+                    "DCT Coefficient Statistics:",
+                    st.session_state.dct_statistics
                 )
 
                 st.image(
