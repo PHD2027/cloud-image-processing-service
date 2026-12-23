@@ -8,6 +8,7 @@ from skimage.metrics import structural_similarity
 from PIL import Image
 from supabase import create_client
 from skimage.measure import shannon_entropy
+from io import BytesIO
 
 # --------------------------------------------------
 # 1. Page configuration
