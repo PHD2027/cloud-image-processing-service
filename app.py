@@ -500,6 +500,13 @@ def apply_dct(image):
     dct_coefficients = cv2.dct(
         gray_image
     )
+    #*******************
+    print("DCT Minimum:", np.min(dct_coefficients))
+    print("DCT Maximum:", np.max(dct_coefficients))
+    print("DCT Mean:", np.mean(dct_coefficients))
+    print("DC Coefficient:", dct_coefficients[0, 0])
+    #*******************
+    
 
     # Prepare DCT coefficients for visualization
     magnitude = np.log1p(
