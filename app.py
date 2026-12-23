@@ -722,16 +722,22 @@ def add_gaussian_noise(image, mean=0.0, sigma=25.0):
 # Image Quality Evaluation Metrics
 # --------------------------------------------------
 
+# Calculate MSE
 def calculate_mse(original_image, processed_image):
 
-    original = np.array(original_image).astype(np.float64)
-    processed = np.array(processed_image).astype(np.float64)
+    original = np.array(
+        original_image.convert("RGB")
+    ).astype(np.float64)
+
+    processed = np.array(
+        processed_image.convert("RGB")
+    ).astype(np.float64)
 
     mse = np.mean((original - processed) ** 2)
 
     return mse
 
-
+# Calculate PSNR
 def calculate_psnr(original_image, processed_image):
 
     mse = calculate_mse(original_image, processed_image)
