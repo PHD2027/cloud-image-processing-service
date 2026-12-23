@@ -592,29 +592,29 @@ def apply_dwt(image):
         HH,
         Image.fromarray(reconstructed)
     ) 
-    # --------------------------------------------------
-    # Convert DWT Coefficients for Visualization
-    # --------------------------------------------------
+# --------------------------------------------------
+# Convert DWT Coefficients for Visualization
+# --------------------------------------------------
     
-    def normalize_dwt_coefficients(coefficients):
+def normalize_dwt_coefficients(coefficients):
     
-        magnitude = np.abs(coefficients)
+    magnitude = np.abs(coefficients)
     
-        lower_limit = np.min(magnitude)
-        upper_limit = np.percentile(magnitude, 99)
+    lower_limit = np.min(magnitude)
+    upper_limit = np.percentile(magnitude, 99)
     
-        normalized = np.clip(
-            magnitude,
-            lower_limit,
-            upper_limit
-        )
+    normalized = np.clip(
+        magnitude,
+        lower_limit,
+        upper_limit
+    )
     
-        normalized = (
-            (normalized - lower_limit) /
-            (upper_limit - lower_limit + 1e-8) * 255
-        ).astype(np.uint8)
+    normalized = (
+        (normalized - lower_limit) /
+        (upper_limit - lower_limit + 1e-8) * 255
+    ).astype(np.uint8)
     
-        return Image.fromarray(normalized)
+    return Image.fromarray(normalized)
 # --------------------------------------------------
 # Walsh-Hadamard Transform (WHT)
 # --------------------------------------------------
