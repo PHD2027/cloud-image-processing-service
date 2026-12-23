@@ -1499,6 +1499,7 @@ def results_page():
         mse = calculate_mse(original_image, result)
         psnr = calculate_psnr(original_image, result)
         ssim = calculate_ssim(original_image, result)
+        contrast = calculate_contrast(result)
     
         processing_time = None
     
@@ -1532,6 +1533,7 @@ def results_page():
             "MSE": round(float(mse), 4),
             "PSNR (dB)": round(float(psnr), 4),
             "SSIM": round(float(ssim), 4),
+            "Global Contrast": round(float(contrast), 4),
             "Processing Time (ms)": (
                 round(float(processing_time), 3)
                 if processing_time is not None
