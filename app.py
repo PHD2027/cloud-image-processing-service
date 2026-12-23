@@ -1,6 +1,7 @@
 import streamlit as st
 import numpy as np
 import pywt
+from scipy.linalg import hadamard
 import pandas as pd
 import cv2
 import plotly.express as px
