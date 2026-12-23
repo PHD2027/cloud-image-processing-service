@@ -953,7 +953,42 @@ def experiments_page():
                 st.session_state.experiment_processing_time = (
                     processing_time
                 )
-        
+        # --------------------------------------------------
+        # Discrete Fourier Transform (DFT)
+        # --------------------------------------------------
+
+        elif algorithm == "Discrete Fourier Transform (DFT)":
+
+            st.subheader("Discrete Fourier Transform (DFT)")
+
+            st.write(
+                "Transform the image into the frequency domain "
+                "and reconstruct it using Inverse DFT."
+            )
+
+            if st.button("Run Experiment"):
+
+                start_time = time.perf_counter()
+
+                spectrum, reconstructed = apply_dft(
+                    original_image
+                )
+
+                processing_time = (
+                    time.perf_counter() - start_time
+                ) * 1000
+
+                st.session_state.dft_spectrum = spectrum
+
+                st.session_state.experiment_result = reconstructed
+
+                st.session_state.experiment_name = (
+                    "Image Reconstructed using Inverse DFT"
+                )
+
+                st.session_state.experiment_processing_time = (
+                    processing_time
+                )
         # --------------------------------------------------
         # Step 3: Display Results
         # --------------------------------------------------
