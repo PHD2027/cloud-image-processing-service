@@ -1148,7 +1148,9 @@ def experiments_page():
                 "Gaussian Noise",
                 "Mean Filter",
                 "Median Filter",
-                "Gaussian Filter"
+                "Gaussian Filter",
+                "Histogram Equalization",
+                "CLAHE"
             ],
             default=["Gaussian Noise"],
             key="multiple_algorithms_v2"
