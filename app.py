@@ -1410,26 +1410,34 @@ def experiments_page():
 
                 with col1:
                     st.image(
-                        st.session_state.dwt_LL,
+                        normalize_dwt_coefficients(
+                            st.session_state.dwt_LL
+                        ),
                         caption="LL - Approximation Coefficients",
                         use_container_width=True
                     )
 
                     st.image(
-                        st.session_state.dwt_LH,
+                        normalize_dwt_coefficients(
+                            st.session_state.dwt_LH
+                        ),
                         caption="LH - Horizontal Detail",
                         use_container_width=True
                     )
 
                 with col2:
                     st.image(
-                        st.session_state.dwt_HL,
+                        normalize_dwt_coefficients(
+                            st.session_state.dwt_HL
+                        ),
                         caption="HL - Vertical Detail",
                         use_container_width=True
                     )
 
                     st.image(
-                        st.session_state.dwt_HH,
+                        normalize_dwt_coefficients(
+                            st.session_state.dwt_HH
+                        ),
                         caption="HH - Diagonal Detail",
                         use_container_width=True
                     )
