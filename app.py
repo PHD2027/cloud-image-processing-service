@@ -2091,6 +2091,9 @@ def results_page():
 
     for algorithm, result in processed_results:
     
+        st.write("Algorithm:", algorithm)
+        st.write("Original size:", original_image.size)
+        st.write("Processed size:", result.size)
         mse = calculate_mse(original_image, result)
         psnr = calculate_psnr(original_image, result)
         ssim = calculate_ssim(original_image, result)
