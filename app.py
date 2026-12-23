@@ -1929,17 +1929,37 @@ def algorithm_library_page():
 
 
         # 2. Image Enhancement
-        with st.expander("2. Image Enhancement"):
+        with st.expander("2. Image Enhancement", expanded=True):
 
             st.write(
                 "Improve image contrast, brightness, "
                 "and visual quality."
             )
 
-            st.caption(
-                "Planned: Histogram Equalization, "
-                "CLAHE, Gamma Correction"
+            st.divider()
+
+            st.markdown("#### Histogram Equalization")
+            st.write(
+                "A global contrast enhancement technique "
+                "that redistributes image intensity values "
+                "using histogram equalization."
             )
+            st.success("Available")
+
+            st.divider()
+
+            st.markdown("#### CLAHE")
+            st.write(
+                "Contrast Limited Adaptive Histogram Equalization "
+                "enhances local contrast while limiting noise "
+                "amplification."
+            )
+            st.success("Available")
+
+            st.divider()
+
+            st.markdown("**Planned Algorithms**")
+            st.caption("Gamma Correction")
 
         # 3. Edge Detection
         with st.expander("3. Edge Detection"):
