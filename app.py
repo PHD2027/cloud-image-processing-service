@@ -500,7 +500,19 @@ def calculate_ssim(original_image, processed_image):
     )
 
     return ssim_value
-#---------------------
+# --------------------------------------------------
+# Global Contrast Measurement
+# --------------------------------------------------
+
+def calculate_contrast(image):
+
+    gray_image = np.array(
+        image.convert("L")
+    ).astype(np.float64)
+
+    contrast = np.std(gray_image)
+
+    return contrast
 #-----------------------------------------------------
 #إنشاء دالة Experiments
 #------------------------------------------------------
