@@ -733,8 +733,7 @@ def calculate_mse(original_image, processed_image):
         processed_image.convert("RGB")
     ).astype(np.float64)
 
-    st.write("Original array shape:", original.shape)
-    st.write("Processed array shape:", processed.shape)
+  
     
     mse = np.mean((original - processed) ** 2)
 
