@@ -1621,6 +1621,38 @@ def results_page():
         mime="text/csv"
     )
 
+    # --------------------------------------------------
+    # Download Experimental Results as Excel
+    # --------------------------------------------------
+
+    excel_buffer = BytesIO()
+
+    with pd.ExcelWriter(
+        excel_buffer,
+        engine="openpyxl"
+    ) as writer:
+
+        results_df.to_excel(
+            writer,
+            sheet_name="Quality Evaluation",
+            index=False
+        )
+
+        statistics_df.to_excel(
+            writer,
+            sheet_name="Image Statistics",
+            index=False
+        )
+
+    excel_data = excel_buffer.getvalue()
+
+    st.download_button(
+        label="Download Results as Excel",
+        data=excel_data,
+        file_name="image_processing_results.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    )
+
     st.divider()
 
     # --------------------------------------------------
