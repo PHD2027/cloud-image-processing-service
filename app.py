@@ -1117,7 +1117,27 @@ def experiments_page():
                     st.session_state.dft_spectrum,
                     caption="DFT Magnitude Spectrum",
                     use_container_width=True
-                )     
+                )
+            # Display DCT Coefficients
+            if (
+                "dct_coefficients" in st.session_state
+                and algorithm == "Discrete Cosine Transform (DCT)"
+            ):
+
+                st.divider()
+
+                st.subheader("DCT Coefficient Visualization")
+
+                st.write(
+                    "Visualization of the frequency coefficients "
+                    "obtained from the Discrete Cosine Transform."
+                )
+
+                st.image(
+                    st.session_state.dct_coefficients,
+                    caption="DCT Coefficients",
+                    use_container_width=True
+                )
     # --------------------------------------------------
     # Sequential Processing
     # --------------------------------------------------
