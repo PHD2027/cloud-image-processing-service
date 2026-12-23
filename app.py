@@ -1500,6 +1500,26 @@ def results_page():
         psnr = calculate_psnr(original_image, result)
         ssim = calculate_ssim(original_image, result)
         contrast = calculate_contrast(result)
+        
+        # Identify Algorithm Category
+        if "Gaussian Noise" in algorithm:
+            algorithm_category = "Noise Model"
+
+        elif any(name in algorithm for name in [
+            "Mean Filter",
+            "Median Filter",
+            "Gaussian Filter"
+        ]):
+            algorithm_category = "Image Denoising"
+
+        elif any(name in algorithm for name in [
+            "Histogram Equalization",
+            "CLAHE"
+        ]):
+            algorithm_category = "Image Enhancement"
+
+        else:
+            algorithm_category = "Other"
     
         processing_time = None
     
@@ -1530,6 +1550,7 @@ def results_page():
     
         evaluation_data.append({
             "Algorithm": algorithm,
+            "Category": algorithm_category,
             "MSE": round(float(mse), 4),
             "PSNR (dB)": round(float(psnr), 4),
             "SSIM": round(float(ssim), 4),
