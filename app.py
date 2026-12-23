@@ -1647,7 +1647,7 @@ def results_page():
         bargap=0.6
     )
     st.plotly_chart(fig_ssim, use_container_width=True)
-        # -----------------------------------------
+    # -----------------------------------------
     # Global Contrast Comparison
     # -----------------------------------------
 
@@ -1672,6 +1672,30 @@ def results_page():
         use_container_width=True
     )
     
+    # -----------------------------------------
+    # Image Entropy Comparison
+    # -----------------------------------------
+
+    st.markdown("### Image Entropy Comparison")
+
+    fig_entropy = px.bar(
+        chart_data.reset_index(),
+        x="Algorithm",
+        y="Image Entropy",
+        title="Image Entropy Comparison"
+    )
+
+    fig_entropy.update_traces(width=0.35)
+
+    fig_entropy.update_layout(
+        height=400,
+        bargap=0.6
+    )
+
+    st.plotly_chart(
+        fig_entropy,
+        use_container_width=True
+    )
 
     # -----------------------------------------
     # Processing Time Comparison
