@@ -824,7 +824,8 @@ def experiments_page():
 
             algorithm_options = [
                 "Discrete Fourier Transform (DFT)",
-                "Discrete Cosine Transform (DCT)"
+                "Discrete Cosine Transform (DCT)",
+                "Discrete Wavelet Transform (DWT)"
             ]
                    
         algorithm = st.selectbox(
