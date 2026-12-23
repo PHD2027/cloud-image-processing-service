@@ -423,6 +423,68 @@ def apply_clahe(image, clip_limit=2.0, tile_grid_size=8):
     )
 
     return Image.fromarray(enhanced_image)
+# --------------------------------------------------
+# Discrete Fourier Transform (DFT)
+# --------------------------------------------------
+
+def apply_dft(image):
+
+    gray_image = np.array(
+        image.convert("L")
+    ).astype(np.float32)
+
+    # Apply DFT
+    dft = cv2.dft(
+        gray_image,
+        flags=cv2.DFT_COMPLEX_OUTPUT
+    )
+
+    # Shift zero frequency to the center
+    dft_shift = np.fft.fftshift(
+        dft,
+        axes=(0, 1)
+    )
+
+    # Calculate magnitude spectrum
+    magnitude = cv2.magnitude(
+        dft_shift[:, :, 0],
+        dft_shift[:, :, 1]
+    )
+
+    magnitude_spectrum = 20 * np.log(
+        magnitude + 1
+    )
+
+    # Normalize spectrum
+    spectrum = cv2.normalize(
+        magnitude_spectrum,
+        None,
+        0,
+        255,
+        cv2.NORM_MINMAX
+    ).astype(np.uint8)
+
+    # Apply Inverse DFT
+    inverse_shift = np.fft.ifftshift(
+        dft_shift,
+        axes=(0, 1)
+    )
+
+    reconstructed = cv2.idft(
+        inverse_shift,
+        flags=cv2.DFT_SCALE | cv2.DFT_REAL_OUTPUT
+    )
+
+    reconstructed = np.clip(
+        reconstructed,
+        0,
+        255
+    ).astype(np.uint8)
+
+    return (
+        Image.fromarray(spectrum),
+        Image.fromarray(reconstructed)
+    )    
 
 # --------------------------------------------------
 # Gaussian Noise Generation
