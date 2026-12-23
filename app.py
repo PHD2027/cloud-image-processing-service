@@ -1831,6 +1831,52 @@ def results_page():
         fig_histogram,
         use_container_width=True
     )
+    
+    # --------------------------------------------------
+    # Section 6: Image Statistical Analysis
+    # --------------------------------------------------
+
+    st.subheader("Image Statistical Analysis")
+
+    # Calculate Original Image Statistics
+    original_statistics = calculate_image_statistics(
+        original_image
+    )
+
+    statistics_data = []
+
+    statistics_data.append({
+        "Image": "Original Image",
+        **{
+            key: round(float(value), 4)
+            for key, value in original_statistics.items()
+        }
+    })
+
+    # Calculate Processed Image Statistics
+    for algorithm, result in processed_results:
+
+        processed_statistics = calculate_image_statistics(
+            result
+        )
+
+        statistics_data.append({
+            "Image": algorithm,
+            **{
+                key: round(float(value), 4)
+                for key, value in processed_statistics.items()
+            }
+        })
+
+    statistics_df = pd.DataFrame(statistics_data)
+
+    st.markdown("### Statistical Comparison Table")
+
+    st.dataframe(
+        statistics_df,
+        use_container_width=True,
+        hide_index=True
+    )
 
     st.divider()
 
