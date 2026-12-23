@@ -1613,6 +1613,31 @@ def results_page():
         bargap=0.6
     )
     st.plotly_chart(fig_ssim, use_container_width=True)
+        # -----------------------------------------
+    # Global Contrast Comparison
+    # -----------------------------------------
+
+    st.markdown("### Global Contrast Comparison")
+
+    fig_contrast = px.bar(
+        chart_data.reset_index(),
+        x="Algorithm",
+        y="Global Contrast",
+        title="Global Contrast Comparison"
+    )
+
+    fig_contrast.update_traces(width=0.35)
+
+    fig_contrast.update_layout(
+        height=400,
+        bargap=0.6
+    )
+
+    st.plotly_chart(
+        fig_contrast,
+        use_container_width=True
+    )
+    
 
     # -----------------------------------------
     # Processing Time Comparison
