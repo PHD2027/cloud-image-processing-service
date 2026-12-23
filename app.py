@@ -523,7 +523,25 @@ def calculate_entropy(image):
 
     entropy = shannon_entropy(gray_image)
 
-    return entropy   
+    return entropy  
+# --------------------------------------------------
+# Image Statistical Analysis
+# --------------------------------------------------
+def calculate_image_statistics(image):
+
+    gray_image = np.array(
+        image.convert("L")
+    ).astype(np.float64)
+
+    statistics = {
+        "Mean Intensity": np.mean(gray_image),
+        "Standard Deviation": np.std(gray_image),
+        "Minimum Intensity": np.min(gray_image),
+        "Maximum Intensity": np.max(gray_image),
+        "Median Intensity": np.median(gray_image)
+    }
+
+    return statistics    
 #-----------------------------------------------------
 #إنشاء دالة Experiments
 #------------------------------------------------------
