@@ -593,6 +593,82 @@ def apply_dwt(image):
         Image.fromarray(reconstructed)
     )    
 # --------------------------------------------------
+# Walsh-Hadamard Transform (WHT)
+# --------------------------------------------------
+
+def apply_wht(image):
+
+    # Convert image to grayscale
+    gray_image = np.array(
+        image.convert("L")
+    ).astype(np.float32)
+
+    # Get image dimensions
+    height, width = gray_image.shape
+
+    # Calculate the next power of 2
+    new_height = 2 ** int(np.ceil(np.log2(height)))
+    new_width = 2 ** int(np.ceil(np.log2(width)))
+
+    # Resize dimensions using zero padding
+    padded_image = np.zeros(
+        (new_height, new_width),
+        dtype=np.float32
+    )
+
+    padded_image[:height, :width] = gray_image
+
+    # Generate Hadamard matrices
+    H_row = hadamard(new_height).astype(np.float32)
+    H_col = hadamard(new_width).astype(np.float32)
+
+    # Normalize Hadamard matrices
+    H_row /= np.sqrt(new_height)
+    H_col /= np.sqrt(new_width)
+
+    # Apply 2D WHT
+    coefficients = (
+        H_row @ padded_image @ H_col
+    )
+
+    # Prepare coefficient visualization
+    magnitude = np.log1p(
+        np.abs(coefficients)
+    )
+
+    lower_limit = np.percentile(magnitude, 1)
+    upper_limit = np.percentile(magnitude, 99)
+
+    magnitude = np.clip(
+        magnitude,
+        lower_limit,
+        upper_limit
+    )
+
+    coefficient_image = (
+        (magnitude - lower_limit) /
+        (upper_limit - lower_limit + 1e-8) * 255
+    ).astype(np.uint8)
+
+    # Apply Inverse WHT
+    reconstructed = (
+        H_row.T @ coefficients @ H_col.T
+    )
+
+    # Remove padding
+    reconstructed = reconstructed[:height, :width]
+
+    reconstructed = np.clip(
+        reconstructed,
+        0,
+        255
+    ).astype(np.uint8)
+
+    return (
+        Image.fromarray(coefficient_image),
+        Image.fromarray(reconstructed)
+    )    
+# --------------------------------------------------
 # Gaussian Noise Generation
 # --------------------------------------------------
 
