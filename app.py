@@ -1016,7 +1016,26 @@ def experiments_page():
                     caption=st.session_state.experiment_name,
                     use_container_width=True
                 )
+            # Display Frequency Spectrum
+            if (
+                "dft_spectrum" in st.session_state
+                and algorithm == "Discrete Fourier Transform (DFT)"
+            ):
 
+                st.divider()
+
+                st.subheader("Frequency Spectrum")
+
+                st.write(
+                    "Magnitude spectrum showing the frequency "
+                    "components of the original image."
+                )
+
+                st.image(
+                    st.session_state.dft_spectrum,
+                    caption="DFT Magnitude Spectrum",
+                    use_container_width=True
+                )     
     # --------------------------------------------------
     # Sequential Processing
     # --------------------------------------------------
