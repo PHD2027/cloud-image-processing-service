@@ -1603,6 +1603,23 @@ def results_page():
         hide_index=True
     )
 
+    # --------------------------------------------------
+    # Download Experimental Results
+    # --------------------------------------------------
+
+    st.markdown("### Download Experimental Results")
+
+    csv_results = results_df.to_csv(
+        index=False
+    ).encode("utf-8-sig")
+
+    st.download_button(
+        label="Download Results as CSV",
+        data=csv_results,
+        file_name="image_processing_results.csv",
+        mime="text/csv"
+    )
+
     st.divider()
 
     # --------------------------------------------------
