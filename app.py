@@ -1034,6 +1034,44 @@ def experiments_page():
                     processing_time
                 )
         # --------------------------------------------------
+        # Discrete Cosine Transform (DCT)
+        # --------------------------------------------------
+
+        elif algorithm == "Discrete Cosine Transform (DCT)":
+
+            st.subheader("Discrete Cosine Transform (DCT)")
+
+            st.write(
+                "Transform the image into cosine frequency "
+                "coefficients and reconstruct it using Inverse DCT."
+            )
+
+            if st.button("Run Experiment"):
+
+                start_time = time.perf_counter()
+
+                coefficient_image, reconstructed = apply_dct(
+                    original_image
+                )
+
+                processing_time = (
+                    time.perf_counter() - start_time
+                ) * 1000
+
+                st.session_state.dct_coefficients = (
+                    coefficient_image
+                )
+
+                st.session_state.experiment_result = reconstructed
+
+                st.session_state.experiment_name = (
+                    "Image Reconstructed using Inverse DCT"
+                )
+
+                st.session_state.experiment_processing_time = (
+                    processing_time
+                )
+        # --------------------------------------------------
         # Step 3: Display Results
         # --------------------------------------------------
 
