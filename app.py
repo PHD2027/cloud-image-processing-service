@@ -762,7 +762,8 @@ def experiments_page():
         elif algorithm_category == "Transform Methods":
 
             algorithm_options = [
-                "Discrete Fourier Transform (DFT)"
+                "Discrete Fourier Transform (DFT)",
+                "Discrete Cosine Transform (DCT)"
             ]
                    
         algorithm = st.selectbox(
