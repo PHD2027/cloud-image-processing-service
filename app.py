@@ -692,21 +692,36 @@ def experiments_page():
 
         algorithm_category = st.selectbox(
             "Choose Algorithm Category:",
-            ["Image Denoising", "Image Enhancement"],
+            [
+                "Image Denoising",
+                "Image Enhancement",
+                "Transform Methods"
+            ],
             key="single_algorithm_category"
         )
+
         if algorithm_category == "Image Denoising":
+
             algorithm_options = [
                 "Gaussian Noise",
                 "Mean Filter",
                 "Median Filter",
                 "Gaussian Filter"
             ]
-        else:
+
+        elif algorithm_category == "Image Enhancement":
+
             algorithm_options = [
                 "Histogram Equalization",
                 "CLAHE"
             ]
+
+        else:
+
+            algorithm_options = [
+                "Discrete Fourier Transform (DFT)"
+            ]
+                   
         algorithm = st.selectbox(
             "Choose an algorithm:",
             algorithm_options,
