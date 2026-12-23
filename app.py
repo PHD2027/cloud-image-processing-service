@@ -1,5 +1,6 @@
 import streamlit as st
 import numpy as np
+import pywt
 import pandas as pd
 import cv2
 import plotly.express as px
