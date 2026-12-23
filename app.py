@@ -501,11 +501,15 @@ def apply_dct(image):
         gray_image
     )
 
-    # Calculate visualization of DCT coefficients
-    magnitude = np.log(
-        np.abs(dct_coefficients) + 1
+    # Prepare DCT coefficients for visualization
+    magnitude = np.log1p(
+        np.abs(dct_coefficients)
     )
 
+    # Exclude the DC coefficient from visualization
+    magnitude[0, 0] = 0
+
+    # Normalize DCT coefficients
     coefficient_image = cv2.normalize(
         magnitude,
         None,
