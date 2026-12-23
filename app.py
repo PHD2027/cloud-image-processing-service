@@ -485,7 +485,50 @@ def apply_dft(image):
         Image.fromarray(spectrum),
         Image.fromarray(reconstructed)
     )    
+# --------------------------------------------------
+# Discrete Cosine Transform (DCT)
+# --------------------------------------------------
 
+def apply_dct(image):
+
+    # Convert image to grayscale
+    gray_image = np.array(
+        image.convert("L")
+    ).astype(np.float32)
+
+    # Apply 2D DCT
+    dct_coefficients = cv2.dct(
+        gray_image
+    )
+
+    # Calculate visualization of DCT coefficients
+    magnitude = np.log(
+        np.abs(dct_coefficients) + 1
+    )
+
+    coefficient_image = cv2.normalize(
+        magnitude,
+        None,
+        0,
+        255,
+        cv2.NORM_MINMAX
+    ).astype(np.uint8)
+
+    # Apply Inverse DCT
+    reconstructed = cv2.idct(
+        dct_coefficients
+    )
+
+    reconstructed = np.clip(
+        reconstructed,
+        0,
+        255
+    ).astype(np.uint8)
+
+    return (
+        Image.fromarray(coefficient_image),
+        Image.fromarray(reconstructed)
+    )
 # --------------------------------------------------
 # Gaussian Noise Generation
 # --------------------------------------------------
