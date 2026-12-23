@@ -551,6 +551,46 @@ def apply_dct(image):
         print_values
     )
 # --------------------------------------------------
+# Discrete Wavelet Transform (DWT)
+# --------------------------------------------------
+
+def apply_dwt(image):
+
+    # Convert image to grayscale
+    gray_image = np.array(
+        image.convert("L")
+    ).astype(np.float32)
+
+    # Apply 2D Haar Wavelet Transform
+    coefficients = pywt.dwt2(
+        gray_image,
+        "haar"
+    )
+
+    # Extract wavelet components
+    LL, (LH, HL, HH) = coefficients
+
+    # Reconstruct image using Inverse DWT
+    reconstructed = pywt.idwt2(
+        coefficients,
+        "haar"
+    )
+
+    # Convert reconstructed image to uint8
+    reconstructed = np.clip(
+        reconstructed,
+        0,
+        255
+    ).astype(np.uint8)
+
+    return (
+        LL,
+        LH,
+        HL,
+        HH,
+        Image.fromarray(reconstructed)
+    )    
+# --------------------------------------------------
 # Gaussian Noise Generation
 # --------------------------------------------------
 
