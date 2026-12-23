@@ -1878,6 +1878,32 @@ def results_page():
         hide_index=True
     )
 
+    # --------------------------------------------------
+    # Statistical Comparison Line Chart
+    # --------------------------------------------------
+
+    st.markdown("### Statistical Comparison")
+
+    fig_statistics = px.line(
+        statistics_df,
+        x="Image",
+        y=["Mean Intensity", "Standard Deviation"],
+        markers=True,
+        title="Mean Intensity and Standard Deviation Comparison"
+    )
+
+    fig_statistics.update_layout(
+        height=450,
+        xaxis_title="Image",
+        yaxis_title="Intensity Value",
+        legend_title="Statistical Measures"
+    )
+
+    st.plotly_chart(
+        fig_statistics,
+        use_container_width=True
+    )
+
     st.divider()
 
     # Back to Dashboard
