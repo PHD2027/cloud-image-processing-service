@@ -2754,42 +2754,53 @@ def algorithm_library_page():
 
         # 6. Transform Methods
         with st.expander("6. Transform Methods", expanded=True):
-
+        
             st.write(
                 "Frequency-domain and mathematical transforms."
             )
-
+        
             st.divider()
-
+        
             # Discrete Fourier Transform
             st.markdown("#### Discrete Fourier Transform (DFT)")
-
+        
             st.write(
                 "Transforms an image from the spatial domain "
                 "to the frequency domain, allowing analysis "
                 "of its frequency components."
             )
-
+        
             st.success("Available")
-
+        
             st.divider()
-
+        
             # Discrete Cosine Transform
             st.markdown("#### Discrete Cosine Transform (DCT)")
-
+        
             st.write(
                 "Transforms an image into cosine frequency "
                 "coefficients for frequency-domain analysis."
             )
-
+        
             st.success("Available")
-
+        
             st.divider()
-
+        
+            # Discrete Wavelet Transform
+            st.markdown("#### Discrete Wavelet Transform (DWT)")
+        
+            st.write(
+                "Decomposes an image into approximation "
+                "and detail components using wavelet analysis."
+            )
+        
+            st.success("Available")
+        
+            st.divider()
+        
             st.markdown("**Planned Algorithms**")
-
+        
             st.caption(
-                "Discrete Wavelet Transform (DWT), "
                 "Walsh-Hadamard Transform (WHT)"
             )
         # 7. Image Compression
