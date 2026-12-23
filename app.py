@@ -716,7 +716,7 @@ def experiments_page():
                 "CLAHE"
             ]
 
-        else:
+        elif algorithm_category == "Transform Methods":
 
             algorithm_options = [
                 "Discrete Fourier Transform (DFT)"
