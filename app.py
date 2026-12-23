@@ -1884,19 +1884,28 @@ def results_page():
 
     st.markdown("### Statistical Comparison")
 
+    statistical_metrics = [
+        "Mean Intensity",
+        "Standard Deviation",
+        "Minimum Intensity",
+        "Maximum Intensity",
+        "Median Intensity"
+    ]
+
     fig_statistics = px.line(
         statistics_df,
         x="Image",
-        y=["Mean Intensity", "Standard Deviation"],
+        y=statistical_metrics,
         markers=True,
-        title="Mean Intensity and Standard Deviation Comparison"
+        title="Image Statistical Measures Comparison"
     )
 
     fig_statistics.update_layout(
-        height=450,
+        height=500,
         xaxis_title="Image",
         yaxis_title="Intensity Value",
-        legend_title="Statistical Measures"
+        legend_title="Statistical Measures",
+        hovermode="x unified"
     )
 
     st.plotly_chart(
