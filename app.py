@@ -2595,6 +2595,7 @@ def algorithm_library_page():
 
             st.divider()
 
+            # Discrete Fourier Transform
             st.markdown("#### Discrete Fourier Transform (DFT)")
 
             st.write(
@@ -2607,14 +2608,24 @@ def algorithm_library_page():
 
             st.divider()
 
+            # Discrete Cosine Transform
+            st.markdown("#### Discrete Cosine Transform (DCT)")
+
+            st.write(
+                "Transforms an image into cosine frequency "
+                "coefficients for frequency-domain analysis."
+            )
+
+            st.success("Available")
+
+            st.divider()
+
             st.markdown("**Planned Algorithms**")
 
             st.caption(
-                "Discrete Cosine Transform (DCT), "
                 "Discrete Wavelet Transform (DWT), "
                 "Walsh-Hadamard Transform (WHT)"
             )
-
         # 7. Image Compression
         with st.expander("7. Image Compression"):
 
