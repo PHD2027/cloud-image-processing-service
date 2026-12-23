@@ -1718,6 +1718,66 @@ def results_page():
     )
 
     st.plotly_chart(fig_time, use_container_width=True)
+    
+    # --------------------------------------------------
+    # Section 5: Histogram Visualization
+    # --------------------------------------------------
+
+    st.subheader("Image Histogram Comparison")
+
+    selected_result_name = st.selectbox(
+        "Select an Image for Histogram Comparison:",
+        results_df["Algorithm"].tolist(),
+        key="histogram_selected_result"
+    )
+
+    selected_result = next(
+        result
+        for algorithm, result in processed_results
+        if algorithm == selected_result_name
+    )
+
+    original_gray = np.array(
+        original_image.convert("L")
+    )
+
+    processed_gray = np.array(
+        selected_result.convert("L")
+    )
+
+    fig_histogram = px.histogram(
+        title="Original vs Processed Image Histogram",
+        labels={
+            "value": "Pixel Intensity",
+            "count": "Frequency"
+        }
+    )
+
+    fig_histogram.add_histogram(
+        x=original_gray.flatten(),
+        name="Original Image",
+        opacity=0.6,
+        nbinsx=256
+    )
+
+    fig_histogram.add_histogram(
+        x=processed_gray.flatten(),
+        name="Processed Image",
+        opacity=0.6,
+        nbinsx=256
+    )
+
+    fig_histogram.update_layout(
+        barmode="overlay",
+        height=450,
+        xaxis_title="Pixel Intensity (0–255)",
+        yaxis_title="Pixel Frequency"
+    )
+
+    st.plotly_chart(
+        fig_histogram,
+        use_container_width=True
+    )
 
     st.divider()
 
