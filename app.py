@@ -1364,6 +1364,52 @@ def experiments_page():
                     caption="DCT Coefficients",
                     use_container_width=True
                 )
+            
+            # --------------------------------------------------
+            # DWT Coefficient Visualization
+            # --------------------------------------------------
+
+            if (
+                "dwt_LL" in st.session_state
+                and algorithm == "Discrete Wavelet Transform (DWT)"
+            ):
+
+                st.divider()
+
+                st.subheader("DWT Coefficient Visualization")
+
+                st.write(
+                    "The Haar Wavelet Transform decomposes "
+                    "the image into four frequency components."
+                )
+
+                col1, col2 = st.columns(2)
+
+                with col1:
+                    st.image(
+                        st.session_state.dwt_LL,
+                        caption="LL - Approximation Coefficients",
+                        use_container_width=True
+                    )
+
+                    st.image(
+                        st.session_state.dwt_LH,
+                        caption="LH - Horizontal Detail",
+                        use_container_width=True
+                    )
+
+                with col2:
+                    st.image(
+                        st.session_state.dwt_HL,
+                        caption="HL - Vertical Detail",
+                        use_container_width=True
+                    )
+
+                    st.image(
+                        st.session_state.dwt_HH,
+                        caption="HH - Diagonal Detail",
+                        use_container_width=True
+                    )
             # --------------------------------------------------
             # WHT Coefficient Visualization
             # --------------------------------------------------
