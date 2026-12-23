@@ -1206,6 +1206,26 @@ def experiments_page():
                 step=0.1,
                 key="multiple_gaussian_sigma"
             )   
+        # CLAHE Parameters
+        if "CLAHE" in selected_algorithms:
+
+            st.markdown("### CLAHE Parameters")
+
+            clahe_clip_limit = st.slider(
+                "CLAHE Clip Limit",
+                min_value=1.0,
+                max_value=5.0,
+                value=2.0,
+                step=0.5,
+                key="multiple_clahe_clip"
+            )
+
+            clahe_tile_size = st.select_slider(
+                "CLAHE Tile Grid Size",
+                options=[4, 6, 8, 10, 12],
+                value=8,
+                key="multiple_clahe_tile"
+            )  
     
         st.divider()
     
@@ -1248,6 +1268,22 @@ def experiments_page():
                             original_image.convert("RGB"),
                             kernel_size=gaussian_kernel_size,
                             sigma=gaussian_sigma
+                        )
+                    
+                    # Histogram Equalization
+                    elif algorithm == "Histogram Equalization":
+
+                        results[algorithm] = apply_histogram_equalization(
+                            original_image
+                        )
+
+                    # CLAHE
+                    elif algorithm == "CLAHE":
+
+                        results[algorithm] = apply_clahe(
+                            original_image,
+                            clip_limit=clahe_clip_limit,
+                            tile_grid_size=clahe_tile_size
                         )    
                     processing_times[algorithm] = (
                         time.perf_counter() - start_time
