@@ -1135,6 +1135,45 @@ def experiments_page():
                     processing_time
                 )
         # --------------------------------------------------
+        # Discrete Wavelet Transform (DWT)
+        # --------------------------------------------------
+
+        elif algorithm == "Discrete Wavelet Transform (DWT)":
+
+            st.subheader("Discrete Wavelet Transform (DWT)")
+
+            st.write(
+                "Decompose the image into four wavelet "
+                "components (LL, LH, HL, HH) using Haar Wavelet."
+            )
+
+            if st.button("Run Experiment"):
+
+                start_time = time.perf_counter()
+
+                LL, LH, HL, HH, reconstructed = apply_dwt(
+                    original_image
+                )
+
+                processing_time = (
+                    time.perf_counter() - start_time
+                ) * 1000
+
+                st.session_state.dwt_LL = LL
+                st.session_state.dwt_LH = LH
+                st.session_state.dwt_HL = HL
+                st.session_state.dwt_HH = HH
+
+                st.session_state.experiment_result = reconstructed
+
+                st.session_state.experiment_name = (
+                    "Image Reconstructed using Inverse DWT"
+                )
+
+                st.session_state.experiment_processing_time = (
+                    processing_time
+                )
+        # --------------------------------------------------
         # Step 3: Display Results
         # --------------------------------------------------
 
