@@ -514,17 +514,24 @@ def apply_dct(image):
     magnitude = np.log1p(
         np.abs(dct_coefficients)
     )
-
-    # Exclude the DC coefficient from visualization
+    
+    # Exclude DC coefficient from visualization
     magnitude[0, 0] = 0
-
-    # Normalize DCT coefficients
-    coefficient_image = cv2.normalize(
+    
+    # Calculate percentile limits
+    lower_limit = np.percentile(magnitude, 1)
+    upper_limit = np.percentile(magnitude, 99)
+    
+    # Apply percentile normalization
+    magnitude = np.clip(
         magnitude,
-        None,
-        0,
-        255,
-        cv2.NORM_MINMAX
+        lower_limit,
+        upper_limit
+    )
+    
+    coefficient_image = (
+        (magnitude - lower_limit) /
+        (upper_limit - lower_limit + 1e-8) * 255
     ).astype(np.uint8)
 
     # Apply Inverse DCT
