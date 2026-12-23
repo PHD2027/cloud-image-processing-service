@@ -885,7 +885,15 @@ def experiments_page():
             "sequential_gaussian_time",
 
             "multiple_results",
-            "multiple_processing_times"
+            "multiple_processing_times",
+            "dft_spectrum",
+            "dct_statistics",
+            "dct_coefficients",
+            "dwt_LL",
+            "dwt_LH",
+            "dwt_HL",
+            "dwt_HH",
+            "wht_coefficients"
         ]
 
         for key in result_keys:
