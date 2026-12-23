@@ -1253,6 +1253,47 @@ def experiments_page():
                     processing_time
                 )
         # --------------------------------------------------
+        # Walsh-Hadamard Transform (WHT)
+        # --------------------------------------------------
+
+        elif algorithm == "Walsh-Hadamard Transform (WHT)":
+
+            st.subheader("Walsh-Hadamard Transform (WHT)")
+
+            st.write(
+                "Transform the image into Walsh-Hadamard "
+                "frequency coefficients and reconstruct it "
+                "using Inverse WHT."
+            )
+
+            if st.button("Run Experiment"):
+
+                start_time = time.perf_counter()
+
+                coefficient_image, reconstructed = apply_wht(
+                    original_image
+                )
+
+                processing_time = (
+                    time.perf_counter() - start_time
+                ) * 1000
+
+                st.session_state.wht_coefficients = (
+                    coefficient_image
+                )
+
+                st.session_state.experiment_result = (
+                    reconstructed
+                )
+
+                st.session_state.experiment_name = (
+                    "Image Reconstructed using Inverse WHT"
+                )
+
+                st.session_state.experiment_processing_time = (
+                    processing_time
+                )
+        # --------------------------------------------------
         # Step 3: Display Results
         # --------------------------------------------------
 
@@ -1323,6 +1364,29 @@ def experiments_page():
                     caption="DCT Coefficients",
                     use_container_width=True
                 )
+            # --------------------------------------------------
+            # WHT Coefficient Visualization
+            # --------------------------------------------------
+    
+            if (
+                "wht_coefficients" in st.session_state
+                and algorithm == "Walsh-Hadamard Transform (WHT)"
+            ):
+    
+                st.divider()
+    
+                st.subheader("WHT Coefficient Visualization")
+    
+                st.write(
+                    "The following image represents the "
+                    "Walsh-Hadamard transform coefficients."
+                )
+    
+                st.image(
+                    st.session_state.wht_coefficients,
+                    caption="WHT Coefficients",
+                    width=400
+                )    
     # --------------------------------------------------
     # Sequential Processing
     # --------------------------------------------------
