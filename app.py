@@ -788,7 +788,52 @@ def experiments_page():
                 st.session_state.experiment_processing_time = (
                     processing_time
                 )
+        #-----------------------
+        # CLAHE
+        #-----------------------
+        elif algorithm == "CLAHE":
 
+            st.subheader("CLAHE Parameters")
+
+            clip_limit = st.slider(
+                "Clip Limit",
+                min_value=1.0,
+                max_value=5.0,
+                value=2.0,
+                step=0.5,
+                key="single_clahe_clip"
+            )
+
+            tile_grid_size = st.select_slider(
+                "Tile Grid Size",
+                options=[4, 6, 8, 10, 12],
+                value=8,
+                key="single_clahe_tile"
+            )
+
+            if st.button("Run Experiment"):
+
+                start_time = time.perf_counter()
+
+                result = apply_clahe(
+                    original_image,
+                    clip_limit=clip_limit,
+                    tile_grid_size=tile_grid_size
+                )
+
+                processing_time = (
+                    time.perf_counter() - start_time
+                ) * 1000
+
+                st.session_state.experiment_result = result
+
+                st.session_state.experiment_name = (
+                    "Image enhanced using CLAHE"
+                )
+
+                st.session_state.experiment_processing_time = (
+                    processing_time
+                )
         
         # --------------------------------------------------
         # Step 3: Display Results
