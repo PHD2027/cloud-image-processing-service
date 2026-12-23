@@ -1730,6 +1730,13 @@ def results_page():
         results_df["Algorithm"].tolist(),
         key="histogram_selected_result"
     )
+    
+    histogram_type = st.radio(
+        "Select Histogram Type:",
+        ["Grayscale Histogram", "RGB Histogram"],
+        horizontal=True,
+        key="histogram_type"
+    )
 
     selected_result = next(
         result
@@ -1737,35 +1744,63 @@ def results_page():
         if algorithm == selected_result_name
     )
 
-    original_gray = np.array(
-        original_image.convert("L")
-    )
+    if histogram_type == "Grayscale Histogram":
 
-    processed_gray = np.array(
-        selected_result.convert("L")
-    )
+        original_gray = np.array(
+            original_image.convert("L")
+        )
 
-    fig_histogram = px.histogram(
-        title="Original vs Processed Image Histogram",
-        labels={
-            "value": "Pixel Intensity",
-            "count": "Frequency"
-        }
-    )
+        processed_gray = np.array(
+            selected_result.convert("L")
+        )
 
-    fig_histogram.add_histogram(
-        x=original_gray.flatten(),
-        name="Original Image",
-        opacity=0.6,
-        nbinsx=256
-    )
+        fig_histogram = px.histogram(
+            title="Grayscale Histogram Comparison"
+        )
 
-    fig_histogram.add_histogram(
-        x=processed_gray.flatten(),
-        name="Processed Image",
-        opacity=0.6,
-        nbinsx=256
-    )
+        fig_histogram.add_histogram(
+            x=original_gray.flatten(),
+            name="Original Image",
+            opacity=0.6,
+            nbinsx=256
+        )
+
+        fig_histogram.add_histogram(
+            x=processed_gray.flatten(),
+            name="Processed Image",
+            opacity=0.6,
+            nbinsx=256
+        )
+
+    else:
+
+        original_rgb = np.array(
+            original_image.convert("RGB")
+        )
+
+        processed_rgb = np.array(
+            selected_result.convert("RGB")
+        )
+
+        fig_histogram = px.histogram(
+            title="RGB Histogram Comparison"
+        )
+
+        for channel, color in enumerate(["Red", "Green", "Blue"]):
+
+            fig_histogram.add_histogram(
+                x=original_rgb[:, :, channel].flatten(),
+                name=f"Original {color}",
+                opacity=0.35,
+                nbinsx=256
+            )
+
+            fig_histogram.add_histogram(
+                x=processed_rgb[:, :, channel].flatten(),
+                name=f"Processed {color}",
+                opacity=0.35,
+                nbinsx=256
+            )
 
     fig_histogram.update_layout(
         barmode="overlay",
