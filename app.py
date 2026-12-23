@@ -3017,10 +3017,22 @@ def algorithm_library_page():
         
             st.divider()
         
+            # Walsh-Hadamard Transform
+            st.markdown("#### Walsh-Hadamard Transform (WHT)")
+
+            st.write(
+                "Transforms an image into Walsh-Hadamard "
+                "coefficients for frequency-domain analysis."
+            )
+
+            st.success("Available")
+
+            st.divider()
+
             st.markdown("**Planned Algorithms**")
-        
+
             st.caption(
-                "Walsh-Hadamard Transform (WHT)"
+                "No additional algorithms currently planned."
             )
         # 7. Image Compression
         with st.expander("7. Image Compression"):
