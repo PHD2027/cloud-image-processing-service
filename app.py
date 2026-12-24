@@ -1050,11 +1050,15 @@ def experiments_page():
                 "Walsh-Hadamard Transform (WHT)"
             ]
                    
+        #----------------------------
+        # Image Compression Parameters
+        #------------------------------
         elif algorithm_category == "Image Compression":
 
             algorithm_options = [
                 "JPEG Compression",
-                "PNG Compression"
+                "PNG Compression",
+                "Wavelet-Based Compression"
             ]
         algorithm = st.selectbox(
             "Choose an algorithm:",
