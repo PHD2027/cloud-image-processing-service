@@ -3028,19 +3028,38 @@ def algorithm_library_page():
             st.caption(
                 "No additional algorithms currently planned."
             )
+            
         # 7. Image Compression
-        with st.expander("7. Image Compression"):
-
+        with st.expander("7. Image Compression", expanded=True):
+        
             st.write(
                 "Reduce image storage requirements "
                 "while evaluating image quality."
             )
-
+        
+            st.divider()
+        
+            st.markdown("#### JPEG Compression")
+        
+            st.write(
+                "A lossy image compression technique that reduces "
+                "file size by encoding image information using "
+                "the JPEG format. Compression quality can be "
+                "controlled to study the trade-off between "
+                "file size and reconstructed image quality."
+            )
+        
+            st.warning("In Development")
+        
+            st.divider()
+        
+            st.markdown("**Planned Algorithms**")
+        
             st.caption(
-                "Planned: JPEG, DCT-based Compression, "
+                "PNG Compression, Wavelet-Based Compression, "
                 "SVD Compression"
             )
-
+        
     st.divider()
 
     st.subheader("Algorithm Availability")
