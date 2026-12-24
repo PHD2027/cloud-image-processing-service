@@ -558,33 +558,22 @@ def apply_dct(image):
 
 def apply_dwt(image):
 
-    # Convert image to grayscale
-    gray_image = np.array(
-        image.convert("L")
-    ).astype(np.float32)
+    gray_image = np.array(image.convert("L")).astype(np.float32)
 
-    # Apply 2D Haar Wavelet Transform
-    coefficients = pywt.dwt2(
-        gray_image,
-        "haar"
-    )
+    # Get original image dimensions
+    height, width = gray_image.shape
 
-    # Extract wavelet components
+    coefficients = pywt.dwt2(gray_image, "haar")
+
     LL, (LH, HL, HH) = coefficients
 
-    # Reconstruct image using Inverse DWT
-    reconstructed = pywt.idwt2(
-        coefficients,
-        "haar"
-    )
-    # للحفاظ على ابعاد الصورة الأصلية قبل حساب المقاييس
+    reconstructed = pywt.idwt2(coefficients, "haar")
+
+    # Crop reconstructed image to original dimensions
     reconstructed = reconstructed[:height, :width]
 
-    # Convert reconstructed image to uint8
     reconstructed = np.clip(
-        reconstructed,
-        0,
-        255
+        reconstructed, 0, 255
     ).astype(np.uint8)
 
     return (
@@ -593,7 +582,7 @@ def apply_dwt(image):
         HL,
         HH,
         Image.fromarray(reconstructed)
-    ) 
+    )
 # --------------------------------------------------
 # Convert DWT Coefficients for Visualization
 # --------------------------------------------------
