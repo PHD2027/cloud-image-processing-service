@@ -707,7 +707,6 @@ def add_gaussian_noise(image, mean=0.0, sigma=25.0):
     ).astype(np.uint8)
 
     return Image.fromarray(noisy_image)
-#----------------
 
 # --------------------------------------------------
 # Image Quality Evaluation Metrics
@@ -744,7 +743,6 @@ def calculate_psnr(original_image, processed_image):
 
     return psnr
 
-#----------------
 
 # --------------------------------------------------
 # SSIM - Structural Similarity Index
@@ -809,6 +807,36 @@ def calculate_image_statistics(image):
     }
 
     return statistics    
+#----------------------------------------------------
+# JPEG Compression
+#-----------------------------------------------------
+
+def apply_jpeg_compression(image, quality=75):
+
+    # Convert image to RGB
+    image_rgb = image.convert("RGB")
+
+    # Create an in-memory buffer
+    buffer = BytesIO()
+
+    # Save image using JPEG compression
+    image_rgb.save(
+        buffer,
+        format="JPEG",
+        quality=quality
+    )
+
+    # Get compressed file size in bytes
+    compressed_size = buffer.tell()
+
+    # Rewind buffer
+    buffer.seek(0)
+
+    # Reconstruct image from compressed JPEG data
+    compressed_image = Image.open(buffer).convert("RGB")
+
+    return compressed_image, compressed_size
+
 #-----------------------------------------------------
 #إنشاء دالة Experiments
 #------------------------------------------------------
