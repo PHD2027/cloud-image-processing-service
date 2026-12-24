@@ -1659,11 +1659,19 @@ def experiments_page():
             # JPEG Compression Information
             if algorithm in [
                 "JPEG Compression",
-                "PNG Compression"
+                "PNG Compression",
+                "Wavelet-Based Compression"
             ]:
 
-                original_size = st.session_state.original_file_size
-
+                if algorithm == "Wavelet-Based Compression":
+                
+                    original_size = (
+                        np.array(original_image.convert("L")).nbytes
+                    )
+                
+                else:
+                
+                    original_size = st.session_state.original_file_size
                 compressed_size = (
                     st.session_state.experiment_compressed_size_bytes
                 )
