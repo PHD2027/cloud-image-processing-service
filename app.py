@@ -1497,6 +1497,37 @@ def experiments_page():
                     f"{st.session_state.experiment_processing_time:.2f} ms"
                 )
 
+            # Image Quality Evaluation
+
+            mse = calculate_mse(
+                original_image,
+                st.session_state.experiment_result
+            )
+            
+            psnr = calculate_psnr(
+                original_image,
+                st.session_state.experiment_result
+            )
+            
+            ssim = calculate_ssim(
+                original_image,
+                st.session_state.experiment_result
+            )
+            
+            st.divider()
+            
+            st.subheader("Image Quality Evaluation")
+            
+            col1, col2, col3 = st.columns(3)
+            
+            col1.metric("MSE", f"{mse:.4f}")
+            
+            col2.metric(
+                "PSNR",
+                f"{psnr:.2f} dB" if np.isfinite(psnr) else "Infinity"
+            )
+            
+            col3.metric("SSIM", f"{ssim:.4f}")
             # Display Frequency Spectrum
             if (
                 "dft_spectrum" in st.session_state
