@@ -2065,24 +2065,32 @@ def results_page():
         
         # Identify Algorithm Category
         if "Gaussian Noise" in algorithm:
-            algorithm_category = "Noise Model"
-
+            category = "Noise Model"
+        
         elif any(name in algorithm for name in [
             "Mean Filter",
             "Median Filter",
             "Gaussian Filter"
         ]):
-            algorithm_category = "Image Denoising"
-
+            category = "Image Denoising"
+        
         elif any(name in algorithm for name in [
             "Histogram Equalization",
             "CLAHE"
         ]):
-            algorithm_category = "Image Enhancement"
-
+            category = "Image Enhancement"
+        
+        elif any(name in algorithm for name in [
+            "DFT",
+            "DCT",
+            "DWT",
+            "WHT"
+        ]):
+            category = "Transform Methods"
+        
         else:
-            algorithm_category = "Other"
-    
+            category = "Other"
+            
         processing_time = None
     
         if algorithm == st.session_state.get("experiment_name"):
