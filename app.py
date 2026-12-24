@@ -1444,7 +1444,7 @@ def experiments_page():
         
                 start_time = time.perf_counter()
         
-                result = apply_wavelet_compression(
+                result, compressed_size = apply_wavelet_compression(
                     original_image,
                     wavelet="haar",
                     threshold=wavelet_threshold
@@ -1462,6 +1462,10 @@ def experiments_page():
         
                 st.session_state.experiment_wavelet_threshold = (
                     wavelet_threshold
+                )
+
+                st.session_state.experiment_compressed_size_bytes = (
+                    compressed_size
                 )
         
                 st.session_state.experiment_processing_time = (
