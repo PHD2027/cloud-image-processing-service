@@ -999,7 +999,8 @@ def experiments_page():
         elif algorithm_category == "Image Compression":
 
             algorithm_options = [
-                "JPEG Compression"
+                "JPEG Compression",
+                "PNG Compression"
             ]
         algorithm = st.selectbox(
             "Choose an algorithm:",
