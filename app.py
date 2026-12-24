@@ -3332,10 +3332,23 @@ def algorithm_library_page():
             
             st.divider()
             
+            st.markdown("#### Wavelet-Based Compression")
+
+            st.write(
+                "A transform-based image compression technique "
+                "that uses wavelet decomposition and coefficient "
+                "thresholding to reduce image data while controlling "
+                "the trade-off between compression and image quality."
+            )
+            
+            st.warning("In Development")
+            
+            st.divider()
+            
             st.markdown("**Planned Algorithms**")
             
             st.caption(
-                "Wavelet-Based Compression, SVD Compression"
+                "SVD Compression"
             )
         
     st.divider()
