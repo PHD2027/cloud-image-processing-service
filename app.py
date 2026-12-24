@@ -577,6 +577,8 @@ def apply_dwt(image):
         coefficients,
         "haar"
     )
+    # للحفاظ على ابعاد الصورة الأصلية قبل حساب المقاييس
+    reconstructed = reconstructed[:height, :width]
 
     # Convert reconstructed image to uint8
     reconstructed = np.clip(
