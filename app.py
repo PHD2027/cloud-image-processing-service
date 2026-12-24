@@ -1445,6 +1445,62 @@ def experiments_page():
                     caption=st.session_state.experiment_name,
                     use_container_width=True
                 )
+
+            
+            # JPEG Compression Information
+            if algorithm == "JPEG Compression":
+
+                original_size = len(
+                    BytesIO(
+                        original_image.convert("RGB").tobytes()
+                    ).getvalue()
+                )
+
+                compressed_size = (
+                    st.session_state.experiment_compressed_size_bytes
+                )
+
+                compression_ratio = (
+                    original_size / compressed_size
+                    if compressed_size > 0 else 0
+                )
+
+                space_saving = (
+                    (1 - compressed_size / original_size) * 100
+                    if original_size > 0 else 0
+                )
+
+                st.divider()
+
+                st.subheader("JPEG Compression Evaluation")
+
+                col1, col2, col3 = st.columns(3)
+
+                col1.metric(
+                    "Original Image Size",
+                    f"{original_size / 1024:.2f} KB"
+                )
+
+                col2.metric(
+                    "Compressed Image Size",
+                    f"{compressed_size / 1024:.2f} KB"
+                )
+
+                col3.metric(
+                    "Compression Ratio",
+                    f"{compression_ratio:.2f}:1"
+                )
+
+                st.metric(
+                    "Space Saving",
+                    f"{space_saving:.2f}%"
+                )
+
+                st.metric(
+                    "Processing Time",
+                    f"{st.session_state.experiment_processing_time:.2f} ms"
+                )
+
             # Display Frequency Spectrum
             if (
                 "dft_spectrum" in st.session_state
