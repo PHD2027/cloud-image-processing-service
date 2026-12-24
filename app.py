@@ -1294,6 +1294,61 @@ def experiments_page():
                     processing_time
                 )
 
+        
+        # ------------------------
+        # PNG Compression
+        # ------------------------
+        
+        elif algorithm == "PNG Compression":
+        
+            st.subheader("PNG Compression Parameters")
+        
+            compress_level = st.slider(
+                "PNG Compression Level",
+                min_value=0,
+                max_value=9,
+                value=6,
+                step=1,
+                key="single_png_compress_level"
+            )
+        
+            st.caption(
+                "Higher compression levels may reduce file size "
+                "but require more processing time. "
+                "PNG compression is lossless."
+            )
+        
+            if st.button("Run Experiment"):
+        
+                start_time = time.perf_counter()
+        
+                result, compressed_size = apply_png_compression(
+                    original_image,
+                    compress_level=compress_level
+                )
+        
+                processing_time = (
+                    time.perf_counter() - start_time
+                ) * 1000
+        
+                st.session_state.experiment_result = result
+        
+                st.session_state.experiment_name = (
+                    "Image Compressed using PNG"
+                )
+        
+                st.session_state.experiment_png_compress_level = (
+                    compress_level
+                )
+        
+                st.session_state.experiment_compressed_size_bytes = (
+                    compressed_size
+                )
+        
+                st.session_state.experiment_processing_time = (
+                    processing_time
+                )
+
         # ---------------------------------
         # Discrete Fourier Transform (DFT)
         # ---------------------------------
