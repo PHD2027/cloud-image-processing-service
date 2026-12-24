@@ -943,7 +943,9 @@ def experiments_page():
             key="single_algorithm_selection"
         )
 
+        #--------------------------
         # Gaussian Noise Parameters
+        #--------------------------
         if algorithm == "Gaussian Noise":
 
             st.subheader("Gaussian Noise Parameters")
@@ -979,7 +981,9 @@ def experiments_page():
                     processing_time
                 )
 
+        #-----------------------
         # Mean Filter Parameters
+        #-----------------------
         elif algorithm == "Mean Filter":
 
             st.subheader("Mean Filter Parameters")
@@ -1012,7 +1016,9 @@ def experiments_page():
                 st.session_state.experiment_processing_time = (
                     processing_time
                 )
+        #-------------------------
         # Median Filter Parameters
+        #-------------------------
         elif algorithm == "Median Filter":
 
             st.subheader("Median Filter Parameters")
@@ -1168,9 +1174,9 @@ def experiments_page():
                 st.session_state.experiment_processing_time = (
                     processing_time
                 )
-        # --------------------------------------------------
+        # ---------------------------------
         # Discrete Fourier Transform (DFT)
-        # --------------------------------------------------
+        # ---------------------------------
 
         elif algorithm == "Discrete Fourier Transform (DFT)":
 
@@ -1204,9 +1210,9 @@ def experiments_page():
                 st.session_state.experiment_processing_time = (
                     processing_time
                 )
-        # --------------------------------------------------
+        # --------------------------------
         # Discrete Cosine Transform (DCT)
-        # --------------------------------------------------
+        # --------------------------------
 
         elif algorithm == "Discrete Cosine Transform (DCT)":
 
@@ -1243,9 +1249,9 @@ def experiments_page():
                 st.session_state.experiment_processing_time = (
                     processing_time
                 )
-        # --------------------------------------------------
+        # ---------------------------------
         # Discrete Wavelet Transform (DWT)
-        # --------------------------------------------------
+        # ---------------------------------
 
         elif algorithm == "Discrete Wavelet Transform (DWT)":
 
@@ -1282,9 +1288,9 @@ def experiments_page():
                 st.session_state.experiment_processing_time = (
                     processing_time
                 )
-        # --------------------------------------------------
+        # ------------------------------
         # Walsh-Hadamard Transform (WHT)
-        # --------------------------------------------------
+        # ------------------------------
 
         elif algorithm == "Walsh-Hadamard Transform (WHT)":
 
@@ -1323,9 +1329,9 @@ def experiments_page():
                 st.session_state.experiment_processing_time = (
                     processing_time
                 )
-        # --------------------------------------------------
+        # ------------------------
         # Step 3: Display Results
-        # --------------------------------------------------
+        # ------------------------
 
         if "experiment_result" in st.session_state:
 
