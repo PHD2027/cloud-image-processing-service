@@ -808,7 +808,7 @@ def calculate_image_statistics(image):
 
     return statistics    
 #----------------------------------------------------
-# JPEG Compression
+# JPEG Compression (Lossy Compression)
 #-----------------------------------------------------
 
 def apply_jpeg_compression(image, quality=75):
@@ -833,6 +833,36 @@ def apply_jpeg_compression(image, quality=75):
     buffer.seek(0)
 
     # Reconstruct image from compressed JPEG data
+    compressed_image = Image.open(buffer).convert("RGB")
+
+    return compressed_image, compressed_size
+    
+#-----------------------------------------------------
+# PNG Compression (Lossless Compression)
+#-----------------------------------------------------
+
+def apply_png_compression(image, compress_level=6):
+
+    # Convert image to RGB
+    image_rgb = image.convert("RGB")
+
+    # Create an in-memory buffer
+    buffer = BytesIO()
+
+    # Save image using PNG compression
+    image_rgb.save(
+        buffer,
+        format="PNG",
+        compress_level=compress_level
+    )
+
+    # Get compressed file size in bytes
+    compressed_size = buffer.tell()
+
+    # Rewind buffer
+    buffer.seek(0)
+
+    # Reconstruct image from compressed PNG data
     compressed_image = Image.open(buffer).convert("RGB")
 
     return compressed_image, compressed_size
