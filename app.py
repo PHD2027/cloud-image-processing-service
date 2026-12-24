@@ -1407,6 +1407,58 @@ def experiments_page():
                     processing_time
                 )
 
+        
+        # ------------------------
+        # Wavelet-Based Compression
+        # ------------------------
+        
+        elif algorithm == "Wavelet-Based Compression":
+        
+            st.subheader("Wavelet Compression Parameters")
+        
+            wavelet_threshold = st.slider(
+                "Wavelet Threshold",
+                min_value=0,
+                max_value=100,
+                value=20,
+                step=5,
+                key="single_wavelet_threshold"
+            )
+        
+            st.caption(
+                "Higher threshold values remove more detail "
+                "coefficients and may increase compression "
+                "at the expense of image quality."
+            )
+        
+            if st.button("Run Experiment"):
+        
+                start_time = time.perf_counter()
+        
+                result = apply_wavelet_compression(
+                    original_image,
+                    wavelet="haar",
+                    threshold=wavelet_threshold
+                )
+        
+                processing_time = (
+                    time.perf_counter() - start_time
+                ) * 1000
+        
+                st.session_state.experiment_result = result
+        
+                st.session_state.experiment_name = (
+                    "Image Compressed using Wavelet"
+                )
+        
+                st.session_state.experiment_wavelet_threshold = (
+                    wavelet_threshold
+                )
+        
+                st.session_state.experiment_processing_time = (
+                    processing_time
+                )
+
         # ---------------------------------
         # Discrete Fourier Transform (DFT)
         # ---------------------------------
