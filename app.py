@@ -1945,43 +1945,7 @@ def experiments_page():
                             use_container_width=True
                         )
     
-                st.divider()
-                st.subheader("Image Quality Evaluation")
-    
-                evaluation_data = []
-    
-                for algorithm, result in results.items():
-    
-                    result_rgb = result.convert("RGB")
-    
-                    mse = calculate_mse(
-                        original_rgb,
-                        result_rgb
-                    )
-    
-                    psnr = calculate_psnr(
-                        original_rgb,
-                        result_rgb
-                    )
-    
-                    ssim = calculate_ssim(
-                        original_rgb,
-                        result_rgb
-                    )
-    
-                    evaluation_data.append({
-                        "Algorithm": algorithm,
-                        "MSE": round(mse, 4),
-                        "PSNR (dB)": round(psnr, 4),
-                        "SSIM": round(ssim, 4)
-                    })
-    
-                st.dataframe(
-                    evaluation_data,
-                    use_container_width=True,
-                    hide_index=True
-                )
-    
+                    
             else:
                 st.warning("Please select at least one algorithm.")
     
