@@ -3228,11 +3228,23 @@ def algorithm_library_page():
         
             st.divider()
         
+            st.markdown("#### PNG Compression")
+
+            st.write(
+                "A lossless image compression technique that "
+                "reduces file size without losing image information. "
+                "The compression level can be adjusted to study "
+                "its effect on file size and processing time."
+            )
+            
+            st.warning("In Development")
+            
+            st.divider()
+            
             st.markdown("**Planned Algorithms**")
-        
+            
             st.caption(
-                "PNG Compression, Wavelet-Based Compression, "
-                "SVD Compression"
+                "Wavelet-Based Compression, SVD Compression"
             )
         
     st.divider()
