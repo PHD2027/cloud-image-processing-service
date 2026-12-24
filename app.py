@@ -1450,11 +1450,7 @@ def experiments_page():
             # JPEG Compression Information
             if algorithm == "JPEG Compression":
 
-                original_size = len(
-                    BytesIO(
-                        original_image.convert("RGB").tobytes()
-                    ).getvalue()
-                )
+                original_size = st.session_state.original_file_size
 
                 compressed_size = (
                     st.session_state.experiment_compressed_size_bytes
