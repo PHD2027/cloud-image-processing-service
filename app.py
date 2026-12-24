@@ -2120,7 +2120,7 @@ def results_page():
     
         evaluation_data.append({
             "Algorithm": algorithm,
-            "Category": algorithm_category,
+            "Category": category,
             "MSE": round(float(mse), 4),
             "PSNR (dB)": round(float(psnr), 4),
             "SSIM": round(float(ssim), 4),
