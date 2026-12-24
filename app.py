@@ -2967,6 +2967,9 @@ def image_upload_page():
         )
 
         st.session_state.uploaded_image = image.copy()
+        st.session_state.original_file_size = len(
+            uploaded_file_bytes
+        )
 
         st.session_state.image_array = image_array
 
