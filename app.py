@@ -1534,7 +1534,10 @@ def experiments_page():
 
             
             # JPEG Compression Information
-            if algorithm == "JPEG Compression":
+            if algorithm in [
+                "JPEG Compression",
+                "PNG Compression"
+            ]:
 
                 original_size = st.session_state.original_file_size
 
@@ -1554,7 +1557,9 @@ def experiments_page():
 
                 st.divider()
 
-                st.subheader("JPEG Compression Evaluation")
+                st.subheader(
+                    f"{algorithm} Evaluation"
+                )
 
                 col1, col2, col3 = st.columns(3)
 
