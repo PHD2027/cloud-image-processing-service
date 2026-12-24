@@ -838,7 +838,7 @@ def apply_jpeg_compression(image, quality=75):
     return compressed_image, compressed_size
 
 #-----------------------------------------------------
-#إنشاء دالة Experiments
+# Experiments Page
 #------------------------------------------------------
 
 def experiments_page():
@@ -935,7 +935,8 @@ def experiments_page():
             [
                 "Image Denoising",
                 "Image Enhancement",
-                "Transform Methods"
+                "Transform Methods",
+                "Image Compression"
             ],
             key="single_algorithm_category"
         )
@@ -965,6 +966,11 @@ def experiments_page():
                 "Walsh-Hadamard Transform (WHT)"
             ]
                    
+        elif algorithm_category == "Image Compression":
+
+            algorithm_options = [
+                "JPEG Compression"
+            ]
         algorithm = st.selectbox(
             "Choose an algorithm:",
             algorithm_options,
@@ -1202,6 +1208,61 @@ def experiments_page():
                 st.session_state.experiment_processing_time = (
                     processing_time
                 )
+
+        
+        # ------------------------
+        # JPEG Compression
+        # ------------------------
+
+        elif algorithm == "JPEG Compression":
+
+            st.subheader("JPEG Compression Parameters")
+
+            jpeg_quality = st.slider(
+                "JPEG Compression Quality",
+                min_value=10,
+                max_value=100,
+                value=75,
+                step=5,
+                key="single_jpeg_quality"
+            )
+
+            st.caption(
+                "Lower quality values generally produce "
+                "smaller files with greater quality loss."
+            )
+
+            if st.button("Run Experiment"):
+
+                start_time = time.perf_counter()
+
+                result, compressed_size = apply_jpeg_compression(
+                    original_image,
+                    quality=jpeg_quality
+                )
+
+                processing_time = (
+                    time.perf_counter() - start_time
+                ) * 1000
+
+                st.session_state.experiment_result = result
+
+                st.session_state.experiment_name = (
+                    "Image Compressed using JPEG"
+                )
+
+                st.session_state.experiment_jpeg_quality = (
+                    jpeg_quality
+                )
+
+                st.session_state.experiment_compressed_size_bytes = (
+                    compressed_size
+                )
+
+                st.session_state.experiment_processing_time = (
+                    processing_time
+                )
+
         # ---------------------------------
         # Discrete Fourier Transform (DFT)
         # ---------------------------------
