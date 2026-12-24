@@ -868,6 +868,60 @@ def apply_png_compression(image, compress_level=6):
     return compressed_image, compressed_size
 
 #-----------------------------------------------------
+# Wavelet-Based Compression
+#-----------------------------------------------------
+
+def apply_wavelet_compression(image, wavelet="haar", threshold=20):
+
+    # Convert image to grayscale
+    image_array = np.array(
+        image.convert("L")
+    ).astype(np.float32)
+
+    # Apply 2D Wavelet Decomposition
+    LL, (LH, HL, HH) = pywt.dwt2(
+        image_array,
+        wavelet
+    )
+
+    # Apply thresholding to detail coefficients
+    LH_compressed = pywt.threshold(
+        LH, threshold, mode="soft"
+    )
+
+    HL_compressed = pywt.threshold(
+        HL, threshold, mode="soft"
+    )
+
+    HH_compressed = pywt.threshold(
+        HH, threshold, mode="soft"
+    )
+
+    # Reconstruct image using compressed coefficients
+    reconstructed = pywt.idwt2(
+        (
+            LL,
+            (
+                LH_compressed,
+                HL_compressed,
+                HH_compressed
+            )
+        ),
+        wavelet
+    )
+
+    # Restore original dimensions
+    height, width = image_array.shape
+    reconstructed = reconstructed[:height, :width]
+
+    # Convert reconstructed image to uint8
+    reconstructed = np.clip(
+        reconstructed, 0, 255
+    ).astype(np.uint8)
+
+    return Image.fromarray(reconstructed)
+
+#-----------------------------------------------------
 # Experiments Page
 #------------------------------------------------------
 
