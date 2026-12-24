@@ -2193,13 +2193,21 @@ def results_page():
     st.markdown("### Peak Signal-to-Noise Ratio (PSNR)")
 
     #st.bar_chart(chart_data["PSNR (dB)"])
-   
+    # Prepare PSNR chart data
+    psnr_chart_data = chart_data.reset_index().copy()
+    
+    # Exclude infinite values from the chart only
+    psnr_chart_data["PSNR (dB)"] = psnr_chart_data[
+        "PSNR (dB)"
+    ].replace([np.inf, -np.inf], np.nan)
+    
     fig_psnr = px.bar(
-        chart_data.reset_index(),
+        psnr_chart_data,
         x="Algorithm",
         y="PSNR (dB)",
         title="Peak Signal-to-Noise Ratio (PSNR)"
     )
+   
     fig_psnr.update_traces(width=0.35)
     fig_psnr.update_layout(
         height=400,
